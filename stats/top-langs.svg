@@ -30,7 +30,7 @@
   </g>
   <g transform="translate(25, 55)">
     <rect x="0" y="0" width="440" height="10" rx="5" class="bar-track"/>
-    <g><rect x="0" y="0" width="302.4" height="10" fill="#3178c6" rx="2"/><rect x="302.4" y="0" width="91.9" height="10" fill="#3572A5" rx="2"/><rect x="394.29999999999995" y="0" width="21.4" height="10" fill="#f1e05a" rx="2"/><rect x="415.69999999999993" y="0" width="15.2" height="10" fill="#e34c26" rx="2"/><rect x="430.8999999999999" y="0" width="4.7" height="10" fill="#89e051" rx="2"/></g>
+    <g><rect x="0" y="0" width="302.3" height="10" fill="#3178c6" rx="2"/><rect x="302.3" y="0" width="91.8" height="10" fill="#3572A5" rx="2"/><rect x="394.1" y="0" width="21.4" height="10" fill="#f1e05a" rx="2"/><rect x="415.5" y="0" width="15.2" height="10" fill="#e34c26" rx="2"/><rect x="430.7" y="0" width="4.7" height="10" fill="#89e051" rx="2"/></g>
   </g>
   <g transform="translate(25, 85)">
     
