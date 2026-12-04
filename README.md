@@ -66,11 +66,11 @@
 
 <!-- NOTE: Recent activity below is auto-generated via GitHub Events API. -->
 <!-- ACTIVITY:START -->
+- ⭐ **2026-12-04** &mdash; Starred [`mvanhorn/last30days-skill`](https://github.com/mvanhorn/last30days-skill)
+- ⭐ **2026-12-03** &mdash; Starred [`BaaRai/ARTEX`](https://github.com/BaaRai/ARTEX)
+- ⭐ **2026-12-03** &mdash; Starred [`vercel-labs/agent-desktop`](https://github.com/vercel-labs/agent-desktop)
 - ⭐ **2026-12-02** &mdash; Starred [`Vibha-Ramprakash/claude-video-effects`](https://github.com/Vibha-Ramprakash/claude-video-effects)
 - ⭐ **2026-12-02** &mdash; Starred [`Anil-matcha/Open-Generative-AI`](https://github.com/Anil-matcha/Open-Generative-AI)
-- ⭐ **2026-12-02** &mdash; Starred [`public-apis/public-apis`](https://github.com/public-apis/public-apis)
-- 🚀 **2026-11-30** &mdash; Pushed to [`OxDurgeshxO/antigravity-starforge-mcp`](https://github.com/OxDurgeshxO/antigravity-starforge-mcp): *Code improvements*
-- ⭐ **2026-12-01** &mdash; Starred [`google-research/harness2`](https://github.com/google-research/harness2)
 <!-- ACTIVITY:END -->
 
 ---
@@ -103,6 +103,6 @@
 
 <!-- LAST_UPDATED:START -->
 <p align="center">
-  <sub>⚡ Last synchronized: <b>2026-12-03 13:56 UTC</b></sub>
+  <sub>⚡ Last synchronized: <b>2026-12-04 09:20 UTC</b></sub>
 </p>
 <!-- LAST_UPDATED:END -->
