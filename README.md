@@ -66,11 +66,11 @@
 
 <!-- NOTE: Recent activity below is auto-generated via GitHub Events API. -->
 <!-- ACTIVITY:START -->
+- ⭐ **2026-12-05** &mdash; Starred [`badrisnarayanan/antigravity-claude-proxy`](https://github.com/badrisnarayanan/antigravity-claude-proxy)
 - ⭐ **2026-12-04** &mdash; Starred [`rtk-ai/rtk`](https://github.com/rtk-ai/rtk)
 - ⭐ **2026-12-04** &mdash; Starred [`meta/astryx`](https://github.com/meta/astryx)
 - ⭐ **2026-12-04** &mdash; Starred [`qybaihe/bla`](https://github.com/qybaihe/bla)
 - ⭐ **2026-12-04** &mdash; Starred [`mvanhorn/last30days-skill`](https://github.com/mvanhorn/last30days-skill)
-- ⭐ **2026-12-03** &mdash; Starred [`BaaRai/ARTEX`](https://github.com/BaaRai/ARTEX)
 <!-- ACTIVITY:END -->
 
 ---
@@ -103,6 +103,6 @@
 
 <!-- LAST_UPDATED:START -->
 <p align="center">
-  <sub>⚡ Last synchronized: <b>2026-12-05 14:46 UTC</b></sub>
+  <sub>⚡ Last synchronized: <b>2026-12-05 23:30 UTC</b></sub>
 </p>
 <!-- LAST_UPDATED:END -->
