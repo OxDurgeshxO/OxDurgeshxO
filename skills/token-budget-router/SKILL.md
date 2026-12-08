@@ -39,7 +39,7 @@ Your system prompt names your model. Claude Code has a terminal; the app does no
 |---|---|---|---|
 | 1 Light | Typo, rename, CSS tweak, commit message, explain a snippet, short email or reply, summarize a document, quick Q&A | Haiku · Low, ~10–15 s, 1 u | 1 file read, 3 tool calls, diff-only |
 | 2 Standard | New component, unit tests, 2–3 file refactor, clear-trace bug, research or analysis answer | Sonnet · Medium, ~2–5 min, 5 u | 3 files, 8 tool calls |
-| 3 Deep | 4+ file feature, architecture, migration, auth, security, race bugs, long report | Opus · Medium → High, ~15–50 min, 8–12 u | Checkpoint after ~15 tool calls |
+| 3 Deep | 4+ file feature, architecture, migration, auth, security, race bugs, long report | Opus · Medium, ~15–35 min, 8 u (Opus · High, ~25–50 min, 12 u for migration, auth, payments, security, race bugs) | Checkpoint after ~15 tool calls |
 | 3+ Critical | Opus · Extra failed twice | Opus · Max (+ Ultracode), ~55–180 min, 28–42 u | Only after the user's yes |
 
 `u` = usage units: the relative quota cost of a setting for the same task, Haiku · Low = 1. A guess; see `references/estimates.md`.

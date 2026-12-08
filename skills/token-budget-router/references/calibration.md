@@ -3,7 +3,7 @@
 Off by default. Turned on with `[CALIBRATE on]`, off with `[CALIBRATE off]`. While it's on, it stays on across tasks in the session.
 
 ## Claude Code (has a terminal)
-1. At the start of a task, after classifying, run `date +%s` once and keep the number.
+1. Make `date +%s` the **first tool call** of the task, before reading this file further or any project file, and keep the number. Classify in your head first; it needs no tools.
 2. When the task is done, run `date +%s` again.
 3. Append one tab-separated line to `~/.claude/token-budget-log.tsv` (create it with the header below if missing):
    ```
