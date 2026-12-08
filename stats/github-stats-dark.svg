@@ -18,29 +18,29 @@
   </g>
   <g transform="translate(25, 70)">
     <g transform="translate(0, 0)">
-      <circle cx="6" cy="6" r="5" fill="#e0af68"/>
-      <text x="25" y="10" class="label">Total Stars Earned:</text>
-      <text x="320" y="10" class="stat">2</text>
+      <circle cx="6" cy="6" r="5" fill="#7aa2f7"/>
+      <text x="25" y="10" class="label">Public Repositories:</text>
+      <text x="320" y="10" class="stat">15</text>
     </g>
     <g transform="translate(0, 25)">
-      <circle cx="6" cy="6" r="5" fill="#7aa2f7"/>
+      <circle cx="6" cy="6" r="5" fill="#9ece6a"/>
+      <text x="25" y="10" class="label">Live Demos Deployed:</text>
+      <text x="320" y="10" class="stat">9</text>
+    </g>
+    <g transform="translate(0, 50)">
+      <circle cx="6" cy="6" r="5" fill="#e0af68"/>
+      <text x="25" y="10" class="label">Packages Published:</text>
+      <text x="320" y="10" class="stat">2</text>
+    </g>
+    <g transform="translate(0, 75)">
+      <circle cx="6" cy="6" r="5" fill="#bb9af7"/>
       <text x="25" y="10" class="label">Commits (Past Year):</text>
       <text x="320" y="10" class="stat">421</text>
     </g>
-    <g transform="translate(0, 50)">
-      <circle cx="6" cy="6" r="5" fill="#bb9af7"/>
-      <text x="25" y="10" class="label">Total PRs:</text>
-      <text x="320" y="10" class="stat">11</text>
-    </g>
-    <g transform="translate(0, 75)">
-      <circle cx="6" cy="6" r="5" fill="#7dcfff"/>
-      <text x="25" y="10" class="label">Total Issues:</text>
-      <text x="320" y="10" class="stat">0</text>
-    </g>
     <g transform="translate(0, 100)">
-      <circle cx="6" cy="6" r="5" fill="#9ece6a"/>
-      <text x="25" y="10" class="label">Contributed to (Repos):</text>
-      <text x="320" y="10" class="stat">1</text>
+      <circle cx="6" cy="6" r="5" fill="#7dcfff"/>
+      <text x="25" y="10" class="label">Pull Requests:</text>
+      <text x="320" y="10" class="stat">11</text>
     </g>
   </g>
 </svg>
