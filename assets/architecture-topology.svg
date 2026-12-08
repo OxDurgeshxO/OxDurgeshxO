@@ -68,7 +68,7 @@
     <text x="14" y="26" class="pillar-title">Biomechanics Pose AI</text>
     <text x="14" y="44" class="pillar-sub">MediaPipe · 3D Kinematics</text>
     <text x="14" y="66" class="pillar-desc">3D Euclidean joint vectors</text>
-    <text x="14" y="81" class="pillar-desc">Valgus & lumbar shear FSM</text>
+    <text x="14" y="81" class="pillar-desc">Valgus &amp; lumbar shear FSM</text>
     <text x="14" y="99" class="pillar-tag">📊 33 Keypoints / 60 FPS</text>
   </g>
 </svg>

@@ -10,18 +10,6 @@
       --curr: #BF91F3;
       --ring: #70A5FD;
     }
-    @media (prefers-color-scheme: light) {
-      :root {
-        --bg: #f8fafc;
-        --border: #e2e8f0;
-        --line: #e2e8f0;
-        --title: #0369a1;
-        --label: #0d9488;
-        --num: #0284c7;
-        --curr: #7c3aed;
-        --ring: #0284c7;
-      }
-    }
     .card-bg { fill: var(--bg); stroke: var(--border); }
     .div-line { stroke: var(--line); }
     .ring-line { stroke: var(--ring); }

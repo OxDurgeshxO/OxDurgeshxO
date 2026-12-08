@@ -7,15 +7,6 @@
       --label: #a9b1d6;
       --stat: #38bdf8;
     }
-    @media (prefers-color-scheme: light) {
-      :root {
-        --bg: #f8fafc;
-        --border: #e2e8f0;
-        --title: #0284c7;
-        --label: #475569;
-        --stat: #0f172a;
-      }
-    }
     .card-bg { fill: var(--bg); stroke: var(--border); }
     .title { font: 700 18px -apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, sans-serif; fill: var(--title); }
     .label { font: 400 14px -apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, sans-serif; fill: var(--label); }

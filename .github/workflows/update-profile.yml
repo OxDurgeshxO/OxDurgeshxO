@@ -2,8 +2,9 @@ name: Sync Profile README
 
 on:
   schedule:
-    # Runs every 6 hours (00:00, 06:00, 12:00, 18:00 UTC)
-    - cron: '0 */6 * * *'
+    # Every 6 hours. Idle runs make no commit: the README is only rewritten
+    # when its content or a stats card actually changes.
+    - cron: '17 */6 * * *'
   workflow_dispatch:
     inputs:
       focus_project:
@@ -15,7 +16,7 @@ on:
         required: false
         type: string
       focus_url:
-        description: 'Target repository or spec URL (leave empty to keep current)'
+        description: 'Target repository or spec URL, https:// (leave empty to default to the repo)'
         required: false
         type: string
   push:
@@ -24,27 +25,37 @@ on:
     paths:
       - 'data/**'
       - 'scripts/**'
+      - 'tests/**'
+      - 'assets/architecture-topology.svg'
       - '.github/workflows/update-profile.yml'
 
 permissions:
   contents: write
 
+# One sync at a time; queued runs wait instead of racing each other's pushes.
+concurrency:
+  group: profile-sync
+  cancel-in-progress: false
+
 jobs:
   sync-readme:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           ref: main
-          fetch-depth: 0
 
-      - name: Setup Node.js Runtime
-        uses: actions/setup-node@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
 
-      - name: Run Profile Auto-Update Script
+      - name: Unit tests
+        run: npm run test:unit
+
+      - name: Sync README and stats cards
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           INPUT_FOCUS_PROJECT: ${{ inputs.focus_project }}
@@ -52,17 +63,24 @@ jobs:
           INPUT_FOCUS_URL: ${{ inputs.focus_url }}
         run: node scripts/update-profile.mjs
 
-      - name: Run Quality Gate Tests
+      - name: Quality gate
         run: npm test
 
-      - name: Pull Remote Changes (Prevent Race Conditions)
+      - name: Commit and push (as github-actions[bot])
+        # Committing as the bot keeps these automated commits out of the
+        # profile owner's contribution graph and streak.
         run: |
-          git fetch origin main
-          git rebase origin/main || git merge --abort || true
-
-      - name: Auto-Commit & Push Updated README
-        uses: stefanzweifel/git-auto-commit-action@v5
-        with:
-          commit_message: "chore(profile): sync projects & live activity [skip ci]"
-          file_pattern: "README.md stats/** data/status.json assets/**"
-          skip_fetch: false
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A README.md stats assets data/status.json
+          if git diff --cached --quiet; then
+            echo 'Nothing changed; no commit.'
+            exit 0
+          fi
+          git commit -m 'chore(profile): sync projects & live activity [skip ci]'
+          for attempt in 1 2 3 4; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            echo "Push attempt $attempt failed; retrying..."
+            sleep $((attempt * 5))
+          done
+          exit 1

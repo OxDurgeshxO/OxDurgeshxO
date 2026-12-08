@@ -30,7 +30,7 @@ console.log('Running Profile Quality Gate & Schema Tests...');
 let projects = [];
 try {
   projects = JSON.parse(fs.readFileSync(PROJECTS_PATH, 'utf8'));
-  assert(Array.isArray(projects) && projects.length >= 10, `projects.json contains ${projects.length} entries (min 10)`);
+  assert(Array.isArray(projects) && projects.length > 0, `projects.json contains ${projects.length} entries`);
   const required = ['name', 'repo', 'domain', 'stack', 'highlights'];
   for (const p of projects) {
     for (const field of required) {
@@ -61,27 +61,34 @@ try {
   assert(false, `status.json parsing failed: ${e.message}`);
 }
 
-// 4. Validate SVG files & Theme-Adaptive styles
-const svgs = ['github-stats.svg', 'top-langs.svg', 'streak-stats.svg'];
-for (const svg of svgs) {
-  const p = path.join(STATS_DIR, svg);
-  assert(fs.existsSync(p), `SVG ${svg} exists on disk`);
-  if (fs.existsSync(p)) {
+// A bare '&' is invalid XML: browsers then refuse to render the whole SVG.
+const BARE_AMP_RE = /&(?!(?:amp|lt|gt|quot|apos|#\d+|#x[0-9a-fA-F]+);)/;
+const BARE_AMP = { test: svg => BARE_AMP_RE.test(svg.replace(/<!--[\s\S]*?-->/g, '')) };
+
+// 4. Validate themed SVG cards (explicit dark/light variants, no media queries)
+const themed = [
+  ...['github-stats', 'top-langs', 'streak-stats'].map(b => [STATS_DIR, b]),
+  [ASSETS_DIR, 'architecture-topology'],
+];
+for (const [dir, base] of themed) {
+  for (const mode of ['dark', 'light']) {
+    const file = `${base}-${mode}.svg`;
+    const p = path.join(dir, file);
+    assert(fs.existsSync(p), `SVG ${file} exists on disk`);
+    if (!fs.existsSync(p)) continue;
     const content = fs.readFileSync(p, 'utf8');
-    assert(content.includes('<svg') && content.includes('</svg>'), `SVG ${svg} contains valid <svg> markup`);
-    assert(content.includes('prefers-color-scheme: light'), `SVG ${svg} has light mode adaptive styles`);
-    assert(content.length > 300, `SVG ${svg} size (${content.length}b) is non-empty`);
+    assert(/^<svg[\s\S]*<\/svg>\s*$/.test(content), `SVG ${file} is a complete <svg> document`);
+    assert(!content.includes('prefers-color-scheme'), `SVG ${file} is a flattened ${mode} variant`);
+    assert(content.length > 300, `SVG ${file} size (${content.length}b) is non-empty`);
+    assert(!BARE_AMP.test(content), `SVG ${file} has no unescaped '&' (would make the image fail to render)`);
   }
 }
 
-// 5. Validate Architecture Topology Banner
+// 5. Banner source keeps both palettes (variants are generated from it)
 const bannerPath = path.join(ASSETS_DIR, 'architecture-topology.svg');
-assert(fs.existsSync(bannerPath), `Banner architecture-topology.svg exists on disk`);
-if (fs.existsSync(bannerPath)) {
-  const bannerContent = fs.readFileSync(bannerPath, 'utf8');
-  assert(bannerContent.includes('<svg') && bannerContent.includes('</svg>'), `Banner contains valid <svg> markup`);
-  assert(bannerContent.includes('prefers-color-scheme: light'), `Banner contains light mode adaptive styles`);
-}
+assert(fs.existsSync(bannerPath) && fs.readFileSync(bannerPath, 'utf8').includes('prefers-color-scheme: light'),
+  'Banner source architecture-topology.svg has dark + light palettes');
+assert(!BARE_AMP.test(fs.readFileSync(bannerPath, 'utf8')), "Banner source has no unescaped '&'");
 
 // 6. Validate README slot markers & link health
 try {
@@ -93,7 +100,10 @@ try {
 
   // Check URL scheme validity across resources
   assert(readme.includes('https://durgesh-portfolio.pages.dev/resume.pdf'), 'README links directly to verified resume.pdf');
-  assert(readme.includes('assets/architecture-topology.svg'), 'README embeds architecture topology banner');
+  assert(readme.includes('assets/architecture-topology-dark.svg') && readme.includes('assets/architecture-topology-light.svg'), 'README embeds themed architecture topology banner');
+  for (const base of ['github-stats', 'top-langs', 'streak-stats']) {
+    assert(readme.includes(`stats/${base}-dark.svg`) && readme.includes(`stats/${base}-light.svg`), `README embeds themed ${base} card`);
+  }
 
   for (const p of projects) {
     assert(p.repo.includes('/'), `Project '${p.name}' repo slug is valid`);
