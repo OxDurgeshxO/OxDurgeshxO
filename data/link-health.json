@@ -2,29 +2,8 @@
   "demo:skillverse-3d": {
     "label": "skillverse-3d live demo",
     "url": "https://skillverse-3d.pages.dev",
-    "failures": 1,
+    "failures": 2,
     "since": "2026-12-08T16:16:18.846Z",
     "lastError": "ENOTFOUND"
-  },
-  "demo:MarketMatch-AI": {
-    "label": "MarketMatch-AI live demo",
-    "url": "https://oxdurgeshxo-marketmatch-ai-app-y8ysbm.streamlit.app/",
-    "failures": 1,
-    "since": "2026-12-08T16:16:18.846Z",
-    "lastError": "fetch failed"
-  },
-  "demo:bank-churn-prediction-studio": {
-    "label": "bank-churn-prediction-studio live demo",
-    "url": "https://bank-churn-prediction-studio-mrl8whyxpnhkyfvfwmtqwq.streamlit.app/",
-    "failures": 1,
-    "since": "2026-12-08T16:16:18.846Z",
-    "lastError": "fetch failed"
-  },
-  "demo:CNN-STREAMLIT": {
-    "label": "CNN-STREAMLIT live demo",
-    "url": "https://cnn-app-dmfd7b76fxyrnvrhzpkgay.streamlit.app/",
-    "failures": 1,
-    "since": "2026-12-08T16:16:18.846Z",
-    "lastError": "fetch failed"
   }
 }
