@@ -90,7 +90,7 @@
   {
     "name": "skillverse-3d",
     "repo": "OxDurgeshxO/skillverse-3d",
-    "demo": "https://skillverse-3d.pages.dev",
+    "demo": "https://oxdurgeshxo.github.io/skillverse-3d/",
     "domain": "3D Spatial Visualization / Tech Navigator",
     "stack": "Three.js, WebGL, Vite",
     "highlights": "Interactive 3D spatial tech stack navigator, custom camera physics, CodeQL static analysis.",
