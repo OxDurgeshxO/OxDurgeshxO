@@ -1,5 +1,5 @@
 {
-  "project": "durgesh-flagship-portfolio",
-  "focus": "Architecting Next.js 3D WebGPU particle physics compute engine & spatial BVH tree",
-  "url": "https://github.com/OxDurgeshxO/durgesh-flagship-portfolio"
+  "project": "antigravity-starforge-mcp",
+  "focus": "Shipping v0.4: an MCP server for GitHub Stars triage, with BM25 search, Release Radar, and a SEP-1865 `ui://` workbench",
+  "url": "https://github.com/OxDurgeshxO/antigravity-starforge-mcp"
 }

@@ -77,3 +77,16 @@ workflow*) and check that the README renders on your profile page.
 - Stats cards and the banner come in `-dark` / `-light` variants shown via `<picture>`, so they follow the viewer's GitHub theme.
 - Activity feed: correct PR links, handles trimmed Events API payloads, puts real work ahead of stars, and keeps the previous entries when the API fails.
 - Stats skip forked repos, page through all repos, and label past-year metrics as past year.
+
+## Content pass (focus, featured MCP project, competencies, table badges)
+
+This was one self-contained commit (message starts `content(profile): feature MCP work`).
+Revert just that commit:
+
+```bash
+git revert --no-edit $(git log --format=%h --grep='content(profile): feature MCP work' -1 origin/main)
+```
+
+```bash
+git push origin main
+```

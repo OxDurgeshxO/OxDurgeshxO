@@ -89,6 +89,7 @@ test('projects table escapes pipes and splits featured/others', () => {
   ]);
   assert.ok(out.includes('x \\| y'));
   assert.ok(out.includes('actions/workflows/ci.yml)'));
+  assert.ok(out.includes('img.shields.io/github/actions/workflow/status/o/a/ci.yml?label=CI'));
   assert.ok(out.includes('View 1 More Engineering Projects'));
 });
 

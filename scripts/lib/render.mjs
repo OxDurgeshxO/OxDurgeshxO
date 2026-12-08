@@ -46,7 +46,7 @@ function formatProjectRow(p) {
   else if (p.package) link += `<br/>[📦 *${escapeCell(p.package)}*](https://github.com/${p.repo})`;
 
   const badge = p.ciWorkflow
-    ? `[![CI](https://github.com/${p.repo}/actions/workflows/${p.ciWorkflow}/badge.svg)](https://github.com/${p.repo}/actions/workflows/${p.ciWorkflow})`
+    ? `[![CI](https://img.shields.io/github/actions/workflow/status/${p.repo}/${p.ciWorkflow}?label=CI&style=flat-square)](https://github.com/${p.repo}/actions/workflows/${p.ciWorkflow})`
     : `[![Repo](https://img.shields.io/badge/Status-Active-brightgreen?style=flat-square)](https://github.com/${p.repo})`;
 
   return `| ${link} | ${escapeCell(p.domain)} | ${escapeCell(p.stack)} | ${escapeCell(p.highlights)} | ${badge} |`;
