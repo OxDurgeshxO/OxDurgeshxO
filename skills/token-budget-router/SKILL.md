@@ -72,6 +72,8 @@ Always name **model · effort · time · usage**, plus the stay-on-Opus option.
 | `[SAVE]` | Low-quota mode (below). |
 | `[CALIBRATE on\|off]` | Turn time logging on or off (`references/calibration.md`). |
 
+**Calibration timer:** while calibration is on (Claude Code), your **first tool call** of every task is `date +%s`, before reading `references/calibration.md` or any project file. Then follow that file.
+
 Precedence `[CHECK]` > `[PLAN]` > the rest; between `[FAST]` and `[DEEP]` the later wins. A prefix covers one prompt unless the user says to keep it on.
 
 **Low-quota mode** (`[SAVE]`, or the user says they're near a limit, or `/usage` shows a limit over ~80%): stays on until the user turns it off.
