@@ -37,11 +37,13 @@
 | [**jarvis-realtime-assistant**](https://github.com/OxDurgeshxO/jarvis-realtime-assistant)<br/>[🔗 *Live Demo*](https://oxdurgeshxo.github.io/jarvis-realtime-assistant/) | Realtime Multimodal AI / Voice Agent | FastAPI, Gemini 2.0 Live, WebSockets, AudioWorklet | Zero-allocation 24kHz linear PCM circular ring buffer processor, client-side VAD energy detection, reactive Iron Man HUD telemetry, automated CI. | [![CI](https://github.com/OxDurgeshxO/jarvis-realtime-assistant/actions/workflows/deploy.yml/badge.svg)](https://github.com/OxDurgeshxO/jarvis-realtime-assistant/actions/workflows/deploy.yml) |
 
 <details>
-<summary><b>📂 View 7 More Engineering Projects (Compilers, ML & 3D Tools)</b></summary>
+<summary><b>📂 View 9 More Engineering Projects (Agents, Compilers, ML & 3D Tools)</b></summary>
 <br/>
 
 | Project | Domain | Stack | Highlights & Architecture | CI Status |
 | :--- | :--- | :--- | :--- | :--- |
+| [**antigravity-starforge-mcp**](https://github.com/OxDurgeshxO/antigravity-starforge-mcp) | AI Agents / MCP Server | Node.js, MCP SDK, GitHub GraphQL, esbuild | 11-tool MCP server for GitHub Stars & portfolio triage: BM25 search across up to 500 stars with LRU cache, release radar, confirmation-gated writes, SEP-1865 `ui://` workbench under a strict CSP. | [![CI](https://github.com/OxDurgeshxO/antigravity-starforge-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/OxDurgeshxO/antigravity-starforge-mcp/actions/workflows/ci.yml) |
+| [**pagelens-ext**](https://github.com/OxDurgeshxO/pagelens-ext) | Browser Extension / MCP Bridge | Chrome MV3, MCP SDK, Node.js, Playwright | Side panel extracting page palette, fonts, landmarks & WCAG AA contrast issues, served to agents over a loopback Streamable HTTP MCP bridge with origin allowlist + bearer auth; Playwright MV3 E2E tests. | [![CI](https://github.com/OxDurgeshxO/pagelens-ext/actions/workflows/ci.yml/badge.svg)](https://github.com/OxDurgeshxO/pagelens-ext/actions/workflows/ci.yml) |
 | [**jugaadlang**](https://github.com/OxDurgeshxO/jugaadlang)<br/>[🔗 *Live Demo*](https://jugaadlang.netlify.app/) | Compilers / Programming Language | Python, Pratt Parser, WebAssembly, GitHub Pages | Hindi-keyword programming language with AST interpreter, automated binary builder, and live in-browser Web REPL playground. | [![CI](https://github.com/OxDurgeshxO/jugaadlang/actions/workflows/ci.yml/badge.svg)](https://github.com/OxDurgeshxO/jugaadlang/actions/workflows/ci.yml) |
 | [**RoleRadar**](https://github.com/OxDurgeshxO/RoleRadar)<br/>[🔗 *Live Demo*](https://rolefit-2.vercel.app) | Career Intelligence & ATS Resume Engine | Next.js, TypeScript, Vector DB, Drizzle ORM | In-memory dense vector store with exact cosine similarity search, topological skill prerequisite DAG engine, PDF/DOCX parsing, CodeQL SAST. | [![CI](https://github.com/OxDurgeshxO/RoleRadar/actions/workflows/codeql.yml/badge.svg)](https://github.com/OxDurgeshxO/RoleRadar/actions/workflows/codeql.yml) |
 | [**trendsprout**](https://github.com/OxDurgeshxO/trendsprout)<br/>[🔗 *Live Demo*](https://trendsprout.vercel.app) | AI Media Automation / Content Studio | React 19, TanStack Start, Tailwind v4, Vite | AI TikTok content generator, storyboards, automated audio/script pipelines, CodeQL SAST, Vitest suite. | [![CI](https://github.com/OxDurgeshxO/trendsprout/actions/workflows/deploy.yml/badge.svg)](https://github.com/OxDurgeshxO/trendsprout/actions/workflows/deploy.yml) |
@@ -119,6 +121,6 @@
 
 <!-- LAST_UPDATED:START -->
 <p align="center">
-  <sub>⚡ Last synchronized: <b>2026-12-08 16:06 UTC</b></sub>
+  <sub>⚡ Last synchronized: <b>2026-12-08 16:15 UTC</b></sub>
 </p>
 <!-- LAST_UPDATED:END -->

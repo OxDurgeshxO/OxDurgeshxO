@@ -58,7 +58,7 @@ export function renderProjectsTable(projects) {
 
   let output = `${TABLE_HEADER}\n${featured.map(formatProjectRow).join('\n')}`;
   if (others.length > 0) {
-    output += `\n\n<details>\n<summary><b>📂 View ${others.length} More Engineering Projects (Compilers, ML & 3D Tools)</b></summary>\n<br/>\n\n`;
+    output += `\n\n<details>\n<summary><b>📂 View ${others.length} More Engineering Projects (Agents, Compilers, ML & 3D Tools)</b></summary>\n<br/>\n\n`;
     output += `${TABLE_HEADER}\n${others.map(formatProjectRow).join('\n')}\n\n</details>`;
   }
   return output;
@@ -84,6 +84,27 @@ export function renderLastUpdated(now = new Date()) {
 const code = (s) => `\`${String(s).replace(/`/g, "'")}\``;
 const repoLink = (repo) => `[${code(repo)}](https://github.com/${repo})`;
 
+const isProfileRepo = (repo, username) => repo?.toLowerCase() === `${username}/${username}`.toLowerCase();
+
+/**
+ * PushEvents that will be shown in the feed but carry no commit message
+ * (GitHub trimmed `commits` from the Events API in 2025). One per repo per day,
+ * newest first, so the caller can fetch just those messages.
+ */
+export function pushesNeedingMessages(events, username, max = 8) {
+  const seen = new Set();
+  const out = [];
+  for (const e of events) {
+    if (out.length >= max) break;
+    if (e.type !== 'PushEvent' || isProfileRepo(e.repo?.name, username)) continue;
+    const key = `${e.repo.name}:${(e.created_at || '').slice(0, 10)}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    if (!e.payload?.commits?.length && e.payload?.head) out.push(e);
+  }
+  return out;
+}
+
 /**
  * Turn GitHub public events into README bullet lines. Substantive work (PRs,
  * releases, pushes, new repos, issues) is preferred; stars only fill in when
@@ -93,14 +114,13 @@ const repoLink = (repo) => `[${code(repo)}](https://github.com/${repo})`;
  * (PushEvent without `commits`/`size`, PullRequestEvent without `title`).
  */
 export function formatActivity(events, username, limit = 5) {
-  const profileRepo = `${username}/${username}`.toLowerCase();
   const seen = new Set();
   const main = [];
   const filler = [];
 
   for (const e of events) {
     const repo = e.repo?.name;
-    if (!repo || repo.toLowerCase() === profileRepo) continue;
+    if (!repo || isProfileRepo(repo, username)) continue;
     const date = (e.created_at || '').slice(0, 10);
     const p = e.payload ?? {};
     const once = (key) => (seen.has(key) ? false : (seen.add(key), true));

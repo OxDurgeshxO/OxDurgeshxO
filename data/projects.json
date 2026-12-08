@@ -40,6 +40,24 @@
     "featured": true
   },
   {
+    "name": "antigravity-starforge-mcp",
+    "repo": "OxDurgeshxO/antigravity-starforge-mcp",
+    "domain": "AI Agents / MCP Server",
+    "stack": "Node.js, MCP SDK, GitHub GraphQL, esbuild",
+    "highlights": "11-tool MCP server for GitHub Stars & portfolio triage: BM25 search across up to 500 stars with LRU cache, release radar, confirmation-gated writes, SEP-1865 `ui://` workbench under a strict CSP.",
+    "ciWorkflow": "ci.yml",
+    "featured": false
+  },
+  {
+    "name": "pagelens-ext",
+    "repo": "OxDurgeshxO/pagelens-ext",
+    "domain": "Browser Extension / MCP Bridge",
+    "stack": "Chrome MV3, MCP SDK, Node.js, Playwright",
+    "highlights": "Side panel extracting page palette, fonts, landmarks & WCAG AA contrast issues, served to agents over a loopback Streamable HTTP MCP bridge with origin allowlist + bearer auth; Playwright MV3 E2E tests.",
+    "ciWorkflow": "ci.yml",
+    "featured": false
+  },
+  {
     "name": "jugaadlang",
     "repo": "OxDurgeshxO/jugaadlang",
     "demo": "https://jugaadlang.netlify.app/",

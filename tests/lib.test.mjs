@@ -40,7 +40,7 @@ test('streaks: unsorted input and longest run', () => {
 });
 
 test('themeVariant flattens dark and light palettes', () => {
-  const svg = generateStatsSvg({ username: 'u', totalStars: 1, totalCommits: 2, totalPRs: 3, totalIssues: 4, contributedTo: 5 });
+  const svg = generateStatsSvg({ username: 'u', publicRepos: 1, liveDemos: 2, packages: 3, totalCommits: 4, totalPRs: 5 });
   const dark = themeVariant(svg, 'dark');
   const light = themeVariant(svg, 'light');
   for (const v of [dark, light]) {
@@ -127,4 +127,60 @@ test('README projects slot is in sync with data/projects.json', () => {
   const projects = JSON.parse(fs.readFileSync(new URL('../data/projects.json', import.meta.url), 'utf8'));
   assert.equal(readSlot(readme, 'PROJECTS_TABLE'), renderProjectsTable(projects),
     'README is stale: run `npm run sync` to regenerate it from data/projects.json');
+});
+
+import { pushesNeedingMessages } from '../scripts/lib/render.mjs';
+import { classify, collectLinks, updateHealth, planIssues, issueTitle, ALERT_THRESHOLD } from '../scripts/lib/links.mjs';
+
+test('pushesNeedingMessages: one per repo/day, skips profile repo and enriched pushes', () => {
+  const evs = [
+    ev('PushEvent', 'u/a', { head: 'h1' }, '2026-12-02T10:00:00Z'),
+    ev('PushEvent', 'u/a', { head: 'h0' }, '2026-12-02T08:00:00Z'),
+    ev('PushEvent', 'u/u', { head: 'p' }),
+    ev('PushEvent', 'u/b', { head: 'h2', commits: [{ message: 'm' }] }),
+    ev('PushEvent', 'u/c', { head: 'h3' }),
+  ];
+  assert.deepEqual(pushesNeedingMessages(evs, 'u').map(e => e.payload.head), ['h1', 'h3']);
+  assert.equal(pushesNeedingMessages(evs, 'u', 1).length, 1);
+});
+
+test('enriched push shows its commit message', () => {
+  const e = ev('PushEvent', 'u/a', { head: 'abc', ref: 'refs/heads/main' });
+  e.payload.commits = [{ message: 'add parser' }];
+  assert.ok(formatActivity([e], 'u').includes('*add parser*](https://github.com/u/a/commit/abc)'));
+});
+
+test('link classification', () => {
+  assert.equal(classify({ status: 200 }), 'ok');
+  assert.equal(classify({ status: 303 }), 'ok');
+  assert.equal(classify({ status: 404 }), 'fail');
+  assert.equal(classify({ status: 503 }), 'fail');
+  assert.equal(classify({ error: 'timeout' }), 'fail');
+  assert.equal(classify({ status: 403 }), 'unknown');
+  assert.equal(classify({ status: 429 }), 'unknown');
+});
+
+test('link health: counts consecutive failures, unknown keeps count, ok clears', () => {
+  const links = collectLinks([{ name: 'p', demo: 'https://p.dev' }, { name: 'q' }], [{ title: 'T', url: 'https://g/a#x' }]);
+  assert.deepEqual(links.map(l => l.id), ['demo:p', 'article:https://g/a#x']);
+  const l = links[0];
+  let s = updateHealth({}, [{ ...l, status: 404 }], 't1');
+  s = updateHealth(s, [{ ...l, status: 429 }], 't2');
+  s = updateHealth(s, [{ ...l, error: 'timeout' }], 't3');
+  assert.equal(s['demo:p'].failures, 2);
+  assert.equal(s['demo:p'].since, 't1');
+  assert.equal(s['demo:p'].lastError, 'timeout');
+  assert.deepEqual(updateHealth(s, [{ ...l, status: 200 }]), {});
+});
+
+test('link health: issues open at threshold and close on recovery', () => {
+  const entry = { label: 'p live demo', url: 'https://p.dev', failures: ALERT_THRESHOLD, since: 't', lastError: 'HTTP 404' };
+  const title = issueTitle(entry);
+  const plan = planIssues({ 'demo:p': entry }, [{ number: 1, title: 'unrelated' }]);
+  assert.deepEqual(plan.toOpen.map(i => i.title), [title]);
+  assert.ok(plan.toOpen[0].body.includes('https://p.dev'));
+  assert.equal(plan.toClose.length, 0);
+  assert.equal(planIssues({ 'demo:p': entry }, [{ number: 2, title }]).toOpen.length, 0);
+  assert.equal(planIssues({ 'demo:p': { ...entry, failures: 1 } }, []).toOpen.length, 0);
+  assert.deepEqual(planIssues({}, [{ number: 2, title }, { number: 3, title: 'other' }]).toClose.map(i => i.number), [2]);
 });

@@ -65,6 +65,14 @@ try {
 const BARE_AMP_RE = /&(?!(?:amp|lt|gt|quot|apos|#\d+|#x[0-9a-fA-F]+);)/;
 const BARE_AMP = { test: svg => BARE_AMP_RE.test(svg.replace(/<!--[\s\S]*?-->/g, '')) };
 
+// 3b. Link health state (written by the sync)
+try {
+  const health = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'data', 'link-health.json'), 'utf8'));
+  assert(health && typeof health === 'object' && !Array.isArray(health), 'link-health.json is an object');
+} catch (e) {
+  assert(false, `link-health.json parsing failed: ${e.message}`);
+}
+
 // 4. Validate themed SVG cards (explicit dark/light variants, no media queries)
 const themed = [
   ...['github-stats', 'top-langs', 'streak-stats'].map(b => [STATS_DIR, b]),

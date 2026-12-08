@@ -20,13 +20,13 @@ export function themeVariant(svg, mode) {
   throw new Error(`Unknown theme mode: ${mode}`);
 }
 
-export function generateStatsSvg({ username, totalStars, totalCommits, totalPRs, totalIssues, contributedTo }) {
+export function generateStatsSvg({ username, publicRepos, liveDemos, packages, totalCommits, totalPRs }) {
   const rows = [
-    ['#e0af68', 'Total Stars Earned:', totalStars],
-    ['#7aa2f7', 'Commits (Past Year):', totalCommits],
-    ['#bb9af7', 'Total PRs:', totalPRs],
-    ['#7dcfff', 'Total Issues:', totalIssues],
-    ['#9ece6a', 'Contributed to (Repos):', contributedTo],
+    ['#7aa2f7', 'Public Repositories:', publicRepos],
+    ['#9ece6a', 'Live Demos Deployed:', liveDemos],
+    ['#e0af68', 'Packages Published:', packages],
+    ['#bb9af7', 'Commits (Past Year):', totalCommits],
+    ['#7dcfff', 'Pull Requests:', totalPRs],
   ];
   const body = rows.map(([color, label, value], i) => `
     <g transform="translate(0, ${i * 25})">
