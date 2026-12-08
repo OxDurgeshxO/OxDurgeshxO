@@ -79,15 +79,19 @@ export function planIssues(state, openIssues) {
 export async function checkLinks(links, timeoutMs = 15000) {
   return Promise.all(links.map(async link => {
     try {
+      // Don't follow redirects: some hosts (e.g. Streamlit Cloud) bounce through a
+      // cookie-based redirect chain that fetch can't complete. A 3xx already
+      // proves the deployment is up.
       const res = await fetch(link.url.split('#')[0], {
-        redirect: 'follow',
+        redirect: 'manual',
         signal: AbortSignal.timeout(timeoutMs),
         headers: { 'User-Agent': 'profile-readme-sync (link check)' },
       });
       res.body?.cancel().catch(() => {});
       return { ...link, status: res.status };
     } catch (err) {
-      return { ...link, error: err.name === 'TimeoutError' ? 'timeout' : (err.cause?.code || err.message) };
+      const detail = err.name === 'TimeoutError' ? 'timeout' : (err.cause?.code || err.cause?.message || err.message);
+      return { ...link, error: detail };
     }
   }));
 }
