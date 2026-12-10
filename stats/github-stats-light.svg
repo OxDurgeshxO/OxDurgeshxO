@@ -35,12 +35,12 @@
     <g transform="translate(0, 75)">
       <circle cx="6" cy="6" r="5" fill="#bb9af7"/>
       <text x="25" y="10" class="label">Commits (Past Year):</text>
-      <text x="320" y="10" class="stat">421</text>
+      <text x="320" y="10" class="stat">483</text>
     </g>
     <g transform="translate(0, 100)">
       <circle cx="6" cy="6" r="5" fill="#7dcfff"/>
       <text x="25" y="10" class="label">Pull Requests:</text>
-      <text x="320" y="10" class="stat">12</text>
+      <text x="320" y="10" class="stat">29</text>
     </g>
   </g>
 </svg>

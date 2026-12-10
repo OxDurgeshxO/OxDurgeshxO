@@ -24,16 +24,16 @@
   <line x1="330" y1="28" x2="330" y2="170" class="div-line" stroke-width="1"/>
 
   <g transform="translate(82.5, 48)">
-    <text x="0" y="32" text-anchor="middle" class="num">449</text>
+    <text x="0" y="32" text-anchor="middle" class="num">529</text>
     <text x="0" y="65" text-anchor="middle" class="title">Total Contributions</text>
     <text x="0" y="90" text-anchor="middle" class="label">Past Year</text>
   </g>
 
   <g transform="translate(247.5, 48)">
     <circle cx="0" cy="22" r="38" fill="none" class="ring-line" stroke-width="4"/>
-    <text x="0" y="32" text-anchor="middle" class="curr">26</text>
+    <text x="0" y="32" text-anchor="middle" class="curr">1</text>
     <text x="0" y="80" text-anchor="middle" class="curr-label">Current Streak</text>
-    <text x="0" y="102" text-anchor="middle" class="label">Nov 13 - Dec 8</text>
+    <text x="0" y="102" text-anchor="middle" class="label">Dec 10 - Dec 10</text>
   </g>
 
   <g transform="translate(412.5, 48)">
