@@ -31,9 +31,9 @@
 
   <g transform="translate(247.5, 48)">
     <circle cx="0" cy="22" r="38" fill="none" class="ring-line" stroke-width="4"/>
-    <text x="0" y="32" text-anchor="middle" class="curr">1</text>
+    <text x="0" y="32" text-anchor="middle" class="curr">2</text>
     <text x="0" y="80" text-anchor="middle" class="curr-label">Current Streak</text>
-    <text x="0" y="102" text-anchor="middle" class="label">Dec 10 - Dec 10</text>
+    <text x="0" y="102" text-anchor="middle" class="label">Dec 10 - Dec 11</text>
   </g>
 
   <g transform="translate(412.5, 48)">
