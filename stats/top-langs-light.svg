@@ -21,7 +21,7 @@
   <clipPath id="bar-clip"><rect x="0" y="0" width="440" height="10" rx="5"/></clipPath>
   <g transform="translate(25, 55)">
     <rect x="0" y="0" width="440" height="10" rx="5" class="bar-track"/>
-    <g clip-path="url(#bar-clip)"><rect x="0.0" y="0" width="209.7" height="10" fill="#3178c6"/><rect x="209.7" y="0" width="156.4" height="10" fill="#f1e05a"/><rect x="366.1" y="0" width="30.6" height="10" fill="#3572A5"/><rect x="396.7" y="0" width="28.7" height="10" fill="#e34c26"/><rect x="425.5" y="0" width="9.4" height="10" fill="#663399"/></g>
+    <g clip-path="url(#bar-clip)"><rect x="0.0" y="0" width="209.8" height="10" fill="#3178c6"/><rect x="209.8" y="0" width="156.3" height="10" fill="#f1e05a"/><rect x="366.1" y="0" width="30.6" height="10" fill="#3572A5"/><rect x="396.8" y="0" width="28.7" height="10" fill="#e34c26"/><rect x="425.5" y="0" width="9.3" height="10" fill="#663399"/></g>
   </g>
   <g transform="translate(25, 85)">
     <g transform="translate(0, 0)">
