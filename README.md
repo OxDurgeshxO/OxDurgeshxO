@@ -73,10 +73,10 @@
 <!-- NOTE: Recent activity below is auto-generated via GitHub Events API. -->
 <!-- ACTIVITY:START -->
 - 🔀 **2026-12-14** &mdash; Opened PR [#31](https://github.com/OxDurgeshxO/durgesh-flagship-portfolio/pull/31) on [`OxDurgeshxO/durgesh-flagship-portfolio`](https://github.com/OxDurgeshxO/durgesh-flagship-portfolio)
+- 🚀 **2026-12-14** &mdash; Pushed to [`OxDurgeshxO/durgesh-flagship-portfolio`](https://github.com/OxDurgeshxO/durgesh-flagship-portfolio): [*fix(hero): readable cluster labels on phones; drop case-page colour glow*](https://github.com/OxDurgeshxO/durgesh-flagship-portfolio/commit/55f57e44331b34d7c2b150b3a25702e99801971d)
 - 🔀 **2026-12-13** &mdash; Opened PR [#30](https://github.com/OxDurgeshxO/durgesh-flagship-portfolio/pull/30) on [`OxDurgeshxO/durgesh-flagship-portfolio`](https://github.com/OxDurgeshxO/durgesh-flagship-portfolio)
 - 🔀 **2026-12-13** &mdash; Opened PR [#29](https://github.com/OxDurgeshxO/durgesh-flagship-portfolio/pull/29) on [`OxDurgeshxO/durgesh-flagship-portfolio`](https://github.com/OxDurgeshxO/durgesh-flagship-portfolio)
-- 🚀 **2026-12-13** &mdash; Pushed to [`OxDurgeshxO/durgesh-flagship-portfolio`](https://github.com/OxDurgeshxO/durgesh-flagship-portfolio): [*chore(deps-dev): bump autoprefixer from 10.6.2 to 10.7.1 (#28)*](https://github.com/OxDurgeshxO/durgesh-flagship-portfolio/commit/53d7738f7dc6874e0cd48d2fd0f72a8cd657f979)
-- 🚀 **2026-12-10** &mdash; Pushed to [`OxDurgeshxO/durgesh-flagship-portfolio`](https://github.com/OxDurgeshxO/durgesh-flagship-portfolio): [*Merge pull request #23 from OxDurgeshxO/deps/flagship-2026-12-10*](https://github.com/OxDurgeshxO/durgesh-flagship-portfolio/commit/c9d257674fab8c23c40407af677c5788878d345e)
+- 🚀 **2026-12-13** &mdash; Pushed to [`OxDurgeshxO/durgesh-flagship-portfolio`](https://github.com/OxDurgeshxO/durgesh-flagship-portfolio): [*docs(changelog): restore 2.0.1 entry from backup-v2.0.1-resume tag*](https://github.com/OxDurgeshxO/durgesh-flagship-portfolio/commit/67a6649f37d387f86a73015c1ea4534f3d965c96)
 <!-- ACTIVITY:END -->
 
 ---
@@ -121,6 +121,6 @@
 
 <!-- LAST_UPDATED:START -->
 <p align="center">
-  <sub>⚡ Last synchronized: <b>2026-12-14 08:02 UTC</b></sub>
+  <sub>⚡ Last synchronized: <b>2026-12-15 10:09 UTC</b></sub>
 </p>
 <!-- LAST_UPDATED:END -->
