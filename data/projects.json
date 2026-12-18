@@ -32,7 +32,7 @@
   {
     "name": "jarvis-realtime-assistant",
     "repo": "OxDurgeshxO/jarvis-realtime-assistant",
-    "demo": "https://oxdurgeshxo.github.io/jarvis-realtime-assistant/",
+    "demo": "https://jarvis-assistant.durgeshdsinha.workers.dev/",
     "domain": "Realtime Multimodal AI / Voice Agent",
     "stack": "FastAPI, Gemini Live, WebSockets",
     "highlights": "Zero-allocation 24kHz linear PCM circular ring buffer processor, client-side VAD energy detection, reactive Iron Man HUD telemetry, automated CI.",
@@ -70,7 +70,7 @@
   {
     "name": "RoleRadar",
     "repo": "OxDurgeshxO/RoleRadar",
-    "demo": "https://rolefit-2.vercel.app",
+    "demo": "https://roleradar.durgeshdsinha.workers.dev",
     "domain": "Career Intelligence & ATS Resume Engine",
     "stack": "Next.js, TypeScript, Drizzle ORM",
     "highlights": "In-memory dense vector store with exact cosine similarity search, topological skill prerequisite DAG engine, PDF/DOCX parsing, CodeQL SAST.",
@@ -80,7 +80,7 @@
   {
     "name": "trendsprout",
     "repo": "OxDurgeshxO/trendsprout",
-    "demo": "https://trendsprout.vercel.app",
+    "demo": "https://trendsprout.durgeshdsinha.workers.dev",
     "domain": "AI Media Automation / Content Studio",
     "stack": "React 19, TanStack Start, Vite",
     "highlights": "AI TikTok content generator, storyboards, automated audio/script pipelines, CodeQL SAST, Vitest suite.",
@@ -90,7 +90,7 @@
   {
     "name": "skillverse-3d",
     "repo": "OxDurgeshxO/skillverse-3d",
-    "demo": "https://oxdurgeshxo.github.io/skillverse-3d/",
+    "demo": "https://skillverse-3d.durgeshdsinha.workers.dev/",
     "domain": "3D Spatial Visualization / Tech Navigator",
     "stack": "Three.js, WebGL, Vite",
     "highlights": "Interactive 3D spatial tech stack navigator, custom camera physics, CodeQL static analysis.",
@@ -100,7 +100,7 @@
   {
     "name": "MarketMatch-AI",
     "repo": "OxDurgeshxO/MarketMatch-AI",
-    "demo": "https://oxdurgeshxo-marketmatch-ai-app-y8ysbm.streamlit.app/",
+    "demo": "https://marketmatch-ai.durgeshdsinha.workers.dev/",
     "domain": "Retail Customer Analytics / Unsupervised ML",
     "stack": "Streamlit, Scikit-Learn, Plotly",
     "highlights": "RFM segmentation, K-Means & DBSCAN clustering, Silhouette validation, Nearest Neighbors recommendation.",
@@ -120,7 +120,7 @@
   {
     "name": "CNN-STREAMLIT",
     "repo": "OxDurgeshxO/CNN-STREAMLIT",
-    "demo": "https://cnn-app-dmfd7b76fxyrnvrhzpkgay.streamlit.app/",
+    "demo": "https://cnn-fashion-classifier.durgeshdsinha.workers.dev/",
     "domain": "Deep Learning / Computer Vision Studio",
     "stack": "PyTorch, Streamlit, NumPy",
     "highlights": "Fashion-MNIST deep convolutional network (89.3% accuracy), real-time interactive canvas inference.",
