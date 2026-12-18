@@ -35,7 +35,7 @@
     <g transform="translate(0, 75)">
       <circle cx="6" cy="6" r="5" fill="#bb9af7"/>
       <text x="25" y="10" class="label">Commits (Past Year):</text>
-      <text x="320" y="10" class="stat">500</text>
+      <text x="320" y="10" class="stat">501</text>
     </g>
     <g transform="translate(0, 100)">
       <circle cx="6" cy="6" r="5" fill="#7dcfff"/>
