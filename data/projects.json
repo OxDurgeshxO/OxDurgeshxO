@@ -27,7 +27,8 @@
     "stack": "TypeScript, MediaPipe, FSM",
     "highlights": "Headless `@oxdurgesh/pose-fsm` package, 3D Euclidean joint vector kinematics, knee valgus collapse detection, lumbar shear moment proxy, hysteresis FSM.",
     "ciWorkflow": "ci.yml",
-    "featured": true
+    "featured": true,
+    "demo": "https://fitness-coach.durgeshdsinha.workers.dev/"
   },
   {
     "name": "jarvis-realtime-assistant",
