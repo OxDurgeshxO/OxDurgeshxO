@@ -25,7 +25,7 @@
     <g transform="translate(0, 25)">
       <circle cx="6" cy="6" r="5" fill="#9ece6a"/>
       <text x="25" y="10" class="label">Live Demos Deployed:</text>
-      <text x="320" y="10" class="stat">9</text>
+      <text x="320" y="10" class="stat">10</text>
     </g>
     <g transform="translate(0, 50)">
       <circle cx="6" cy="6" r="5" fill="#e0af68"/>
@@ -35,12 +35,12 @@
     <g transform="translate(0, 75)">
       <circle cx="6" cy="6" r="5" fill="#bb9af7"/>
       <text x="25" y="10" class="label">Commits (Past Year):</text>
-      <text x="320" y="10" class="stat">502</text>
+      <text x="320" y="10" class="stat">528</text>
     </g>
     <g transform="translate(0, 100)">
       <circle cx="6" cy="6" r="5" fill="#7dcfff"/>
       <text x="25" y="10" class="label">Pull Requests:</text>
-      <text x="320" y="10" class="stat">52</text>
+      <text x="320" y="10" class="stat">79</text>
     </g>
   </g>
 </svg>
