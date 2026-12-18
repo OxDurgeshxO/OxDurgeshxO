@@ -24,7 +24,7 @@
   <line x1="330" y1="28" x2="330" y2="170" class="div-line" stroke-width="1"/>
 
   <g transform="translate(82.5, 48)">
-    <text x="0" y="32" text-anchor="middle" class="num">545</text>
+    <text x="0" y="32" text-anchor="middle" class="num">565</text>
     <text x="0" y="65" text-anchor="middle" class="title">Total Contributions</text>
     <text x="0" y="90" text-anchor="middle" class="label">Past Year</text>
   </g>
