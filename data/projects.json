@@ -58,12 +58,12 @@
     "featured": false
   },
   {
-    "name": "jugaadlang",
-    "repo": "OxDurgeshxO/jugaadlang",
+    "name": "jugaadlang (Contributor)",
+    "repo": "JugaadLang/jugaadlang",
     "demo": "https://jugaadlang.netlify.app/",
     "domain": "Compilers / Programming Language",
     "stack": "Python, Pratt Parser, WebAssembly",
-    "highlights": "Hindi-keyword programming language with AST interpreter, automated binary builder, and live in-browser Web REPL playground.",
+    "highlights": "Open-source contribution to a Hindi-keyword programming language (AST interpreter, in-browser Web REPL). Improved the CLI help output with command descriptions and examples (merged PR #119).",
     "ciWorkflow": "ci.yml",
     "featured": false
   },
