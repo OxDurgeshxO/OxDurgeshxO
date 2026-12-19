@@ -45,18 +45,9 @@
     "repo": "OxDurgeshxO/antigravity-starforge-mcp",
     "domain": "AI Agents / MCP Server",
     "stack": "Node.js, MCP SDK, GraphQL",
-    "highlights": "11-tool MCP server for GitHub Stars & portfolio triage: BM25 search across up to 500 stars with LRU cache, release radar, confirmation-gated writes, SEP-1865 `ui://` workbench under a strict CSP.",
+    "highlights": "13-tool MCP server (35 tools in unified server) for GitHub Stars & portfolio triage: BM25 search across up to 500 stars with LRU cache, release radar, confirmation-gated writes, SEP-1865 `ui://` workbench under a strict CSP.",
     "ciWorkflow": "ci.yml",
     "featured": true
-  },
-  {
-    "name": "pagelens-ext",
-    "repo": "OxDurgeshxO/pagelens-ext",
-    "domain": "Browser Extension / MCP Bridge",
-    "stack": "Chrome MV3, MCP SDK, Playwright",
-    "highlights": "Side panel extracting page palette, fonts, landmarks & WCAG AA contrast issues, served to agents over a loopback Streamable HTTP MCP bridge with origin allowlist + bearer auth; Playwright MV3 E2E tests.",
-    "ciWorkflow": "ci.yml",
-    "featured": false
   },
   {
     "name": "jugaadlang (Contributor)",
@@ -73,8 +64,8 @@
     "repo": "OxDurgeshxO/RoleRadar",
     "demo": "https://roleradar.durgeshdsinha.workers.dev",
     "domain": "Career Intelligence & ATS Resume Engine",
-    "stack": "Next.js, TypeScript, Drizzle ORM",
-    "highlights": "In-memory dense vector store with exact cosine similarity search, topological skill prerequisite DAG engine, PDF/DOCX parsing, CodeQL SAST.",
+    "stack": "Next.js 16, TypeScript, Drizzle ORM",
+    "highlights": "Rule-based resume-to-role matching across 16 tech roles & 8 ATS checks, PDF/DOCX parsing via `unpdf` & `mammoth`, Cloudflare Workers + KV persistence, CodeQL SAST.",
     "ciWorkflow": "codeql.yml",
     "featured": false
   },
@@ -89,13 +80,13 @@
     "featured": false
   },
   {
-    "name": "skillverse-3d",
-    "repo": "OxDurgeshxO/skillverse-3d",
+    "name": "skillverse-3d (apps/skillverse)",
+    "repo": "OxDurgeshxO/durgesh-flagship-portfolio",
     "demo": "https://skillverse-3d.durgeshdsinha.workers.dev/",
     "domain": "3D Spatial Visualization / Tech Navigator",
-    "stack": "Three.js, WebGL, Vite",
-    "highlights": "Interactive 3D spatial tech stack navigator, custom camera physics, CodeQL static analysis.",
-    "ciWorkflow": "deploy-pages.yml",
+    "stack": "Three.js, WebGL, Vite 8",
+    "highlights": "Interactive 3D spatial tech stack navigator hosted from `apps/skillverse` in `durgesh-flagship-portfolio`, custom camera physics, deployed on Cloudflare Workers.",
+    "ciWorkflow": "portfolio-quality.yml",
     "featured": false
   },
   {
@@ -123,8 +114,8 @@
     "repo": "OxDurgeshxO/CNN-STREAMLIT",
     "demo": "https://cnn-fashion-classifier.durgeshdsinha.workers.dev/",
     "domain": "Deep Learning / Computer Vision Studio",
-    "stack": "PyTorch, Streamlit, NumPy",
-    "highlights": "Fashion-MNIST deep convolutional network (89.3% accuracy), real-time interactive canvas inference.",
+    "stack": "TensorFlow/Keras, Streamlit, NumPy",
+    "highlights": "Fashion-MNIST CNN (89.3% test accuracy on 10,000 test images), zero-dependency vectorized NumPy forward pass running in the browser via stlite on Cloudflare Workers.",
     "ciWorkflow": "ci.yml",
     "featured": false
   }
