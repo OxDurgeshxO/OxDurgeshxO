@@ -21,7 +21,7 @@
   <clipPath id="bar-clip"><rect x="0" y="0" width="440" height="10" rx="5"/></clipPath>
   <g transform="translate(25, 55)">
     <rect x="0" y="0" width="440" height="10" rx="5" class="bar-track"/>
-    <g clip-path="url(#bar-clip)"><rect x="0.0" y="0" width="259.5" height="10" fill="#3178c6"/><rect x="259.5" y="0" width="111.5" height="10" fill="#f1e05a"/><rect x="370.9" y="0" width="30.1" height="10" fill="#3572A5"/><rect x="401.0" y="0" width="23.7" height="10" fill="#e34c26"/><rect x="424.7" y="0" width="9.7" height="10" fill="#663399"/></g>
+    <g clip-path="url(#bar-clip)"><rect x="0.0" y="0" width="259.7" height="10" fill="#3178c6"/><rect x="259.7" y="0" width="111.7" height="10" fill="#f1e05a"/><rect x="371.4" y="0" width="29.8" height="10" fill="#3572A5"/><rect x="401.3" y="0" width="23.5" height="10" fill="#e34c26"/><rect x="424.8" y="0" width="9.6" height="10" fill="#663399"/></g>
   </g>
   <g transform="translate(25, 85)">
     <g transform="translate(0, 0)">
@@ -32,7 +32,7 @@
     <g transform="translate(0, 24)">
       <circle cx="6" cy="6" r="5" fill="#f1e05a"/>
       <text x="22" y="10" class="label">JavaScript</text>
-      <text x="160" y="10" class="stat">25.3%</text>
+      <text x="160" y="10" class="stat">25.4%</text>
     </g>
     <g transform="translate(0, 48)">
       <circle cx="6" cy="6" r="5" fill="#3572A5"/>
