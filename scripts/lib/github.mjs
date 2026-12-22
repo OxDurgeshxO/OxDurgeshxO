@@ -1,6 +1,8 @@
 const API = 'https://api.github.com';
 
 function headers(token, extra = {}) {
+  // fetch quotes an invalid header in its error, which would put the token in the log.
+  if (token && !/^[\x21-\x7e]+$/.test(token)) throw new Error('GITHUB_TOKEN is malformed (it contains spaces, line breaks or non-ASCII characters)');
   return {
     'User-Agent': 'profile-readme-sync',
     Accept: 'application/vnd.github+json',

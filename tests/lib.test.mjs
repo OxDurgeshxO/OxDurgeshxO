@@ -4,7 +4,7 @@ import fs from 'node:fs';
 
 import { CARD_KEYS, cardSvg } from '../scripts/lib/cards.mjs';
 import { escapeXml, escapeCell } from '../scripts/lib/escape.mjs';
-import { summariseWeeks } from '../scripts/lib/github.mjs';
+import { fetchContributions, listOpenIssues, summariseWeeks } from '../scripts/lib/github.mjs';
 import { classify, collectLinks, updateHealth, planIssues, issueTitle, ALERT_THRESHOLD } from '../scripts/lib/links.mjs';
 import { readSlot, replaceSlot, renderArticles, renderFocus, renderProjects, validateProjects } from '../scripts/lib/render.mjs';
 import { heroSvg, skylineSvg, themeVariant } from '../scripts/lib/svg.mjs';
@@ -45,6 +45,14 @@ test('every card escapes its text, stops for reduced motion and rejects unknown 
     assert.deepEqual([...used].sort(), [...defined].sort(), card);
   }
   assert.throws(() => cardSvg({ card: 'nope', name: 'n', summary: 's' }), /Unknown card/);
+});
+
+test('a malformed token is refused without appearing in the error', async () => {
+  for (const token of ['SECRET\nx', 'SECRET x', 'SECRET\u2019']) {
+    for (const call of [fetchContributions('u', token), listOpenIssues('u/r', token)]) {
+      await assert.rejects(call, e => /malformed/.test(e.message) && !e.message.includes('SECRET'));
+    }
+  }
 });
 
 test('summariseWeeks adds up each week, including a partial one', () => {

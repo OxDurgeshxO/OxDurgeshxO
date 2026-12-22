@@ -73,8 +73,9 @@ async function updateSkyline() {
     writeThemed('skyline', skylineSvg(data));
     console.log(`Skyline drawn from ${data.total} contributions.`);
     return `<p align="center">${picture('skyline', skylineLabel(data), '100%')}</p>`;
-  } catch (err) {
-    console.warn(`Could not draw the skyline (keeping the existing one): ${err.message}`);
+  } catch {
+    // Not logging the error itself: the request it came from carries the token.
+    console.warn('Could not draw the skyline (keeping the existing one): check that GITHUB_TOKEN is valid and the GitHub API is up.');
     return null;
   }
 }
