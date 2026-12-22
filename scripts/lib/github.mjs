@@ -22,82 +22,30 @@ export async function graphql(query, variables, token, timeoutMs = 15000) {
   return json.data;
 }
 
-const STATS_QUERY = `
+const CONTRIBUTIONS_QUERY = `
   query($login: String!) {
     user(login: $login) {
       contributionsCollection {
-        totalCommitContributions
         contributionCalendar {
+          totalContributions
           weeks { contributionDays { contributionCount date } }
         }
       }
-      pullRequests { totalCount }
     }
   }`;
 
-const REPOS_QUERY = `
-  query($login: String!, $cursor: String) {
-    user(login: $login) {
-      repositories(first: 100, after: $cursor, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC) {
-        totalCount
-        pageInfo { hasNextPage endCursor }
-        nodes {
-          languages(first: 10, orderBy: { field: SIZE, direction: DESC }) {
-            edges { size node { name color } }
-          }
-        }
-      }
-    }
-  }`;
-
-/** Fetch profile stats, every owned public non-fork repo (paginated) and the contribution calendar. */
-export async function fetchProfileStats(login, token) {
-  const { user } = await graphql(STATS_QUERY, { login }, token);
+/** The past year's contribution total and a count per calendar week, oldest first. */
+export async function fetchContributions(login, token) {
+  const { user } = await graphql(CONTRIBUTIONS_QUERY, { login }, token);
   if (!user) throw new Error(`GitHub user '${login}' not found`);
-
-  const repos = [];
-  let publicRepos = 0;
-  let cursor = null;
-  for (let page = 0; page < 20; page++) {
-    const data = await graphql(REPOS_QUERY, { login, cursor }, token);
-    const conn = data.user.repositories;
-    repos.push(...conn.nodes);
-    publicRepos = conn.totalCount;
-    if (!conn.pageInfo.hasNextPage) break;
-    cursor = conn.pageInfo.endCursor;
-  }
-
-  const days = user.contributionsCollection.contributionCalendar.weeks.flatMap(w => w.contributionDays);
-  return {
-    repos,
-    days,
-    totals: {
-      publicRepos,
-      totalCommits: user.contributionsCollection.totalCommitContributions,
-      totalPRs: user.pullRequests.totalCount,
-    },
-  };
+  const { totalContributions, weeks } = user.contributionsCollection.contributionCalendar;
+  return { total: totalContributions, weeks: summariseWeeks(weeks) };
 }
 
-export async function fetchPublicEvents(login, token, timeoutMs = 10000) {
-  const res = await fetch(`${API}/users/${encodeURIComponent(login)}/events/public?per_page=100`, {
-    headers: headers(token, { 'Cache-Control': 'no-cache' }),
-    signal: AbortSignal.timeout(timeoutMs),
-  });
-  if (!res.ok) throw new Error(`Events API responded with HTTP ${res.status}`);
-  return res.json();
-}
-
-/** First line of a commit's message, or null. Used to enrich trimmed PushEvents. */
-export async function fetchCommitMessage(repo, sha, token, timeoutMs = 8000) {
-  const res = await fetch(`${API}/repos/${repo}/commits/${encodeURIComponent(sha)}`, {
-    headers: headers(token),
-    signal: AbortSignal.timeout(timeoutMs),
-  });
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  const json = await res.json();
-  return json.commit?.message?.split('\n')[0]?.trim() || null;
-}
+export const summariseWeeks = weeks => weeks.map(({ contributionDays: days }) => ({
+  start: days[0].date,
+  count: days.reduce((sum, d) => sum + d.contributionCount, 0),
+}));
 
 async function rest(method, url, token, body) {
   const res = await fetch(`${API}${url}`, {

@@ -1,20 +1,15 @@
 #!/usr/bin/env node
-// Profile README sync engine: regenerates stats cards and README slots from
-// data/*.json + the GitHub API. Usage: node scripts/update-profile.mjs [--dry-run]
+// Profile README sync engine: regenerates the images in assets/ and the README slots
+// from data/*.json + the GitHub API. Usage: node scripts/update-profile.mjs [--dry-run]
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import {
-  createIssue, fetchCommitMessage, fetchProfileStats, fetchPublicEvents, listOpenIssues, resolveIssue,
-} from './lib/github.mjs';
+import { cardSvg } from './lib/cards.mjs';
+import { createIssue, fetchContributions, listOpenIssues, resolveIssue } from './lib/github.mjs';
 import { checkLinks, collectLinks, planIssues, updateHealth } from './lib/links.mjs';
-import { calculateStreaks } from './lib/streaks.mjs';
-import { aggregateLanguages, generateStatsSvg, generateStreakSvg, generateTopLangsSvg, themeVariant } from './lib/svg.mjs';
-import {
-  formatActivity, pushesNeedingMessages, renderArticles, renderFocus, renderLastUpdated, renderProjectsTable,
-  replaceSlot, validateProjects, withoutTimestamp,
-} from './lib/render.mjs';
+import { picture, renderArticles, renderFocus, renderProjects, replaceSlot, validateProjects } from './lib/render.mjs';
+import { heroSvg, skylineLabel, skylineSvg, themeVariant } from './lib/svg.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const P = {
@@ -23,8 +18,15 @@ const P = {
   articles: path.join(ROOT, 'data', 'articles.json'),
   status: path.join(ROOT, 'data', 'status.json'),
   linkHealth: path.join(ROOT, 'data', 'link-health.json'),
-  stats: path.join(ROOT, 'stats'),
-  banner: path.join(ROOT, 'assets', 'architecture-topology.svg'),
+  assets: path.join(ROOT, 'assets'),
+};
+
+// README.md repeats this text in the banner's alt attribute.
+const HERO = {
+  name: 'Durgesh Dutt Sinha',
+  lines: ['I build voice assistants, pose trackers', 'and a Redis from scratch.'],
+  role: 'AI/ML engineer, Pune',
+  status: 'Open to AI/ML roles',
 };
 
 const USERNAME = process.env.PROFILE_USERNAME || process.env.GITHUB_REPOSITORY_OWNER || 'OxDurgeshxO';
@@ -46,9 +48,8 @@ function writeIfChanged(file, content) {
 }
 
 /** Write a theme-adaptive SVG as explicit -dark / -light files. */
-function writeThemed(dir, base, adaptiveSvg) {
-  writeIfChanged(path.join(dir, `${base}-dark.svg`), themeVariant(adaptiveSvg, 'dark'));
-  writeIfChanged(path.join(dir, `${base}-light.svg`), themeVariant(adaptiveSvg, 'light'));
+function writeThemed(base, adaptiveSvg) {
+  for (const mode of ['dark', 'light']) writeIfChanged(path.join(P.assets, `${base}-${mode}.svg`), themeVariant(adaptiveSvg, mode));
 }
 
 function applyDispatchInputs() {
@@ -61,44 +62,26 @@ function applyDispatchInputs() {
   console.log(`Updated data/status.json from dispatch inputs: ${project}`);
 }
 
-async function updateStatsCards(projects) {
+/** Redraw the skyline. Returns its README markup, or null to keep the previous one. */
+async function updateSkyline() {
   if (!TOKEN) {
-    console.warn('GITHUB_TOKEN not set: skipping stats cards (existing SVGs preserved).');
-    return;
+    console.warn('GITHUB_TOKEN not set: keeping the existing contribution skyline.');
+    return null;
   }
   try {
-    const { repos, days, totals } = await fetchProfileStats(USERNAME, TOKEN);
-    writeThemed(P.stats, 'github-stats', generateStatsSvg({
-      username: USERNAME,
-      ...totals,
-      liveDemos: projects.filter(p => p.demo).length,
-      packages: projects.filter(p => p.package).length,
-    }));
-    writeThemed(P.stats, 'top-langs', generateTopLangsSvg(aggregateLanguages(repos)));
-    if (days.length) writeThemed(P.stats, 'streak-stats', generateStreakSvg(calculateStreaks(days)));
-    console.log(`Stats cards generated from ${repos.length} non-fork repos.`);
+    const data = await fetchContributions(USERNAME, TOKEN);
+    writeThemed('skyline', skylineSvg(data));
+    console.log(`Skyline drawn from ${data.total} contributions.`);
+    return `<p align="center">${picture('skyline', skylineLabel(data), '100%')}</p>`;
   } catch (err) {
-    console.warn(`Could not generate stats cards (existing SVGs preserved): ${err.message}`);
+    console.warn(`Could not draw the skyline (keeping the existing one): ${err.message}`);
+    return null;
   }
-}
-
-/** Fill in commit messages the Events API no longer includes (best effort). */
-async function enrichPushMessages(events) {
-  const pushes = pushesNeedingMessages(events, USERNAME);
-  await Promise.all(pushes.map(async e => {
-    try {
-      const message = await fetchCommitMessage(e.repo.name, e.payload.head, TOKEN);
-      if (message) e.payload.commits = [{ message }];
-    } catch (err) {
-      console.warn(`  ⚠ commit message for ${e.repo.name}@${e.payload.head.slice(0, 7)}: ${err.message}`);
-    }
-  }));
 }
 
 /**
  * Check demo/article links, persist consecutive-failure counts, and open or
  * close "Broken link" issues. Issue management only runs inside Actions.
- * The health file is not counted as a README change (no timestamp bump).
  */
 async function runLinkHealth(projects, articles) {
   console.log('Checking live demo and article links...');
@@ -135,35 +118,22 @@ async function main() {
   // In dry-run, dispatch inputs are not written, so re-read whatever is on disk.
   const status = readJson(P.status, null);
 
-  if (fs.existsSync(P.banner)) writeThemed(path.dirname(P.banner), 'architecture-topology', fs.readFileSync(P.banner, 'utf8'));
-  await updateStatsCards(projects);
+  writeThemed('hero', heroSvg(HERO));
+  for (const p of projects.filter(x => x.card)) writeThemed(`card-${p.card}`, cardSvg(p));
+  const skyline = await updateSkyline();
 
   if (process.env.LINK_CHECK !== '0') await runLinkHealth(projects, articles);
 
-  const current = fs.readFileSync(P.readme, 'utf8');
-  let next = current;
-  next = replaceSlot(next, 'FOCUS', renderFocus(status));
-  next = replaceSlot(next, 'PROJECTS_TABLE', renderProjectsTable(projects));
-  next = replaceSlot(next, 'ARTICLES', renderArticles(articles));
-
-  try {
-    const events = await fetchPublicEvents(USERNAME, TOKEN);
-    await enrichPushMessages(events);
-    next = replaceSlot(next, 'ACTIVITY', formatActivity(events, USERNAME));
-  } catch (err) {
-    console.warn(`Activity feed unavailable, keeping previous entries: ${err.message}`);
-  }
-
-  // Only bump the timestamp when something real changed, so idle runs make no commit.
-  const substantive = withoutTimestamp(next) !== withoutTimestamp(current) || changed.length > 0;
-  if (substantive) {
-    next = replaceSlot(next, 'LAST_UPDATED', renderLastUpdated());
-    writeIfChanged(P.readme, next);
-  }
+  let readme = fs.readFileSync(P.readme, 'utf8');
+  readme = replaceSlot(readme, 'FOCUS', renderFocus(status));
+  readme = replaceSlot(readme, 'PROJECTS', renderProjects(projects));
+  readme = replaceSlot(readme, 'ARTICLES', renderArticles(articles));
+  if (skyline) readme = replaceSlot(readme, 'SKYLINE', skyline);
+  writeIfChanged(P.readme, readme);
 
   console.log(changed.length
     ? `${DRY_RUN ? '[dry-run] Would update' : 'Updated'}: ${changed.join(', ')}`
-    : 'No changes: README and stats are already up to date.');
+    : 'No changes: README and images are already up to date.');
 }
 
 main().catch(err => {

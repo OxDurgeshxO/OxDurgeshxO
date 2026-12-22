@@ -3,7 +3,7 @@ name: Sync Profile README
 on:
   schedule:
     # Every 6 hours. Idle runs make no commit: the README is only rewritten
-    # when its content or a stats card actually changes.
+    # when its content or an image actually changes.
     - cron: '17 */6 * * *'
   workflow_dispatch:
     inputs:
@@ -26,7 +26,6 @@ on:
       - 'data/**'
       - 'scripts/**'
       - 'tests/**'
-      - 'assets/architecture-topology.svg'
       - '.github/workflows/update-profile.yml'
 
 permissions:
@@ -56,7 +55,7 @@ jobs:
       - name: Unit tests
         run: npm run test:unit
 
-      - name: Sync README and stats cards
+      - name: Sync README and images
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           INPUT_FOCUS_PROJECT: ${{ inputs.focus_project }}
@@ -73,12 +72,12 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -A README.md stats assets data/status.json data/link-health.json
+          git add -A README.md assets data/status.json data/link-health.json
           if git diff --cached --quiet; then
             echo 'Nothing changed; no commit.'
             exit 0
           fi
-          git commit -m 'chore(profile): sync projects & live activity [skip ci]'
+          git commit -m 'chore(profile): sync projects & contributions [skip ci]'
           for attempt in 1 2 3 4; do
             git pull --rebase origin main && git push origin HEAD:main && exit 0
             echo "Push attempt $attempt failed; retrying..."

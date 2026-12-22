@@ -1,122 +1,76 @@
 [
   {
-    "name": "durgesh-flagship-portfolio",
-    "repo": "OxDurgeshxO/durgesh-flagship-portfolio",
-    "demo": "https://durgesh-portfolio.pages.dev",
-    "domain": "3D Interactive Web / Personal Brand",
-    "stack": "Next.js, Three.js, WebGPU",
-    "highlights": "WebGPU compute shader particle physics engine with WebGL2 fallback, BVH spatial raycast tree, decoupled dynamic client islands, 0-error quality gate.",
-    "ciWorkflow": "portfolio-quality.yml",
-    "featured": true
+    "name": "J.A.R.V.I.S.",
+    "repo": "OxDurgeshxO/jarvis-realtime-assistant",
+    "demo": "https://jarvis-assistant.durgeshdsinha.workers.dev/",
+    "summary": "Voice assistant with a sci-fi cockpit UI",
+    "card": "jarvis"
+  },
+  {
+    "name": "Fitness coach",
+    "repo": "OxDurgeshxO/fitness-platform-architecture",
+    "demo": "https://fitness-coach.durgeshdsinha.workers.dev/",
+    "summary": "Counts reps and checks form from pose data",
+    "card": "fitness"
   },
   {
     "name": "mini-redis",
     "repo": "OxDurgeshxO/mini-redis",
-    "package": "@oxdurgesh/mini-redis",
-    "domain": "Systems Programming / In-Memory Store",
-    "stack": "TypeScript, TCP, RESP3",
-    "highlights": "Wire-compatible in-memory database with RESP3 Maps/Sets, Append-Only File persistence engine with `BGREWRITEAOF`, Node SEA native binaries, 44k+ req/sec.",
-    "ciWorkflow": "ci.yml",
-    "featured": true
-  },
-  {
-    "name": "fitness-platform-architecture",
-    "repo": "OxDurgeshxO/fitness-platform-architecture",
-    "package": "@oxdurgesh/pose-fsm",
-    "domain": "Pose AI Engine & Biomechanics",
-    "stack": "TypeScript, MediaPipe, FSM",
-    "highlights": "Headless `@oxdurgesh/pose-fsm` package, 3D Euclidean joint vector kinematics, knee valgus collapse detection, lumbar shear moment proxy, hysteresis FSM.",
-    "ciWorkflow": "ci.yml",
-    "featured": true,
-    "demo": "https://fitness-coach.durgeshdsinha.workers.dev/"
-  },
-  {
-    "name": "jarvis-realtime-assistant",
-    "repo": "OxDurgeshxO/jarvis-realtime-assistant",
-    "demo": "https://jarvis-assistant.durgeshdsinha.workers.dev/",
-    "domain": "Realtime Multimodal AI / Voice Agent",
-    "stack": "FastAPI, Gemini Live, WebSockets",
-    "highlights": "Zero-allocation 24kHz linear PCM circular ring buffer processor, client-side VAD energy detection, reactive Iron Man HUD telemetry, automated CI.",
-    "ciWorkflow": "deploy.yml",
-    "featured": true
-  },
-  {
-    "name": "antigravity-starforge-mcp",
-    "repo": "OxDurgeshxO/antigravity-starforge-mcp",
-    "domain": "AI Agents / MCP Server",
-    "stack": "Node.js, MCP SDK, GraphQL",
-    "highlights": "13-tool MCP server (35 tools in unified server) for GitHub Stars & portfolio triage: BM25 search across up to 500 stars with LRU cache, release radar, confirmation-gated writes, SEP-1865 `ui://` workbench under a strict CSP.",
-    "ciWorkflow": "ci.yml",
-    "featured": true
-  },
-  {
-    "name": "jugaadlang (Contributor)",
-    "repo": "JugaadLang/jugaadlang",
-    "demo": "https://jugaadlang.netlify.app/",
-    "domain": "Compilers / Programming Language",
-    "stack": "Python, Pratt Parser, WebAssembly",
-    "highlights": "Open-source contribution to a Hindi-keyword programming language (AST interpreter, in-browser Web REPL). Improved the CLI help output with command descriptions and examples (merged PR #119).",
-    "ciWorkflow": "ci.yml",
-    "featured": false
+    "summary": "Redis rebuilt in TypeScript, down to the wire",
+    "card": "mini-redis"
   },
   {
     "name": "RoleRadar",
     "repo": "OxDurgeshxO/RoleRadar",
     "demo": "https://roleradar.durgeshdsinha.workers.dev",
-    "domain": "Career Intelligence & ATS Resume Engine",
-    "stack": "Next.js 16, TypeScript, Drizzle ORM",
-    "highlights": "Rule-based resume-to-role matching across 16 tech roles & 8 ATS checks, PDF/DOCX parsing via `unpdf` & `mammoth`, Cloudflare Workers + KV persistence, CodeQL SAST.",
-    "ciWorkflow": "codeql.yml",
-    "featured": false
+    "summary": "Scores a resume against 16 tech roles",
+    "card": "role-radar"
+  },
+  {
+    "name": "antigravity-starforge-mcp",
+    "repo": "OxDurgeshxO/antigravity-starforge-mcp",
+    "summary": "An MCP server for sorting GitHub stars, with search, a release radar and edits that wait for your confirmation."
+  },
+  {
+    "name": "durgesh-flagship-portfolio",
+    "repo": "OxDurgeshxO/durgesh-flagship-portfolio",
+    "demo": "https://durgesh-portfolio.pages.dev",
+    "summary": "My portfolio, with a 3D robot guide built in Three.js."
+  },
+  {
+    "name": "skillverse-3d",
+    "repo": "OxDurgeshxO/durgesh-flagship-portfolio",
+    "demo": "https://skillverse-3d.durgeshdsinha.workers.dev/",
+    "summary": "A 3D galaxy of tech skills you can orbit."
   },
   {
     "name": "trendsprout",
     "repo": "OxDurgeshxO/trendsprout",
     "demo": "https://trendsprout.durgeshdsinha.workers.dev",
-    "domain": "AI Media Automation / Content Studio",
-    "stack": "React 19, TanStack Start, Vite",
-    "highlights": "AI TikTok content generator, storyboards, automated audio/script pipelines, CodeQL SAST, Vitest suite.",
-    "ciWorkflow": "deploy.yml",
-    "featured": false
-  },
-  {
-    "name": "skillverse-3d (apps/skillverse)",
-    "repo": "OxDurgeshxO/durgesh-flagship-portfolio",
-    "demo": "https://skillverse-3d.durgeshdsinha.workers.dev/",
-    "domain": "3D Spatial Visualization / Tech Navigator",
-    "stack": "Three.js, WebGL, Vite 8",
-    "highlights": "Interactive 3D spatial tech stack navigator hosted from `apps/skillverse` in `durgesh-flagship-portfolio`, custom camera physics, deployed on Cloudflare Workers.",
-    "ciWorkflow": "portfolio-quality.yml",
-    "featured": false
+    "summary": "Plans TikTok videos: concepts, hooks, captions and hashtags."
   },
   {
     "name": "MarketMatch-AI",
     "repo": "OxDurgeshxO/MarketMatch-AI",
     "demo": "https://marketmatch-ai.durgeshdsinha.workers.dev/",
-    "domain": "Retail Customer Analytics / Unsupervised ML",
-    "stack": "Streamlit, Scikit-Learn, Plotly",
-    "highlights": "RFM segmentation, K-Means & DBSCAN clustering, Silhouette validation, Nearest Neighbors recommendation.",
-    "ciWorkflow": "ci.yml",
-    "featured": false
+    "summary": "Groups retail customers with K-Means and DBSCAN, then finds lookalikes."
   },
   {
     "name": "bank-churn-prediction-studio",
     "repo": "OxDurgeshxO/bank-churn-prediction-studio",
     "demo": "https://bank-churn-prediction-studio-mrl8whyxpnhkyfvfwmtqwq.streamlit.app/",
-    "domain": "Financial Risk Classification / Explainable ML",
-    "stack": "Streamlit, XGBoost, SHAP",
-    "highlights": "Imbalanced data handling with SMOTE, ROC-AUC metric optimization, SHAP tree explainability, fintech dashboard.",
-    "ciWorkflow": "ci.yml",
-    "featured": false
+    "summary": "Predicts which bank customers will leave and uses SHAP to show why."
   },
   {
     "name": "CNN-STREAMLIT",
     "repo": "OxDurgeshxO/CNN-STREAMLIT",
     "demo": "https://cnn-fashion-classifier.durgeshdsinha.workers.dev/",
-    "domain": "Deep Learning / Computer Vision Studio",
-    "stack": "TensorFlow/Keras, Streamlit, NumPy",
-    "highlights": "Fashion-MNIST CNN (89.3% test accuracy on 10,000 test images), zero-dependency vectorized NumPy forward pass running in the browser via stlite on Cloudflare Workers.",
-    "ciWorkflow": "ci.yml",
-    "featured": false
+    "summary": "Classifies clothing photos in your browser, with 89.3% test accuracy on Fashion-MNIST."
+  },
+  {
+    "name": "jugaadlang",
+    "repo": "JugaadLang/jugaadlang",
+    "demo": "https://jugaadlang.netlify.app/",
+    "summary": "A Hindi-keyword programming language. I contributed clearer CLI help ([merged PR](https://github.com/JugaadLang/jugaadlang/pull/119))."
   }
 ]
