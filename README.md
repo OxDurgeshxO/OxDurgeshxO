@@ -1,125 +1,43 @@
-# Hi there, I'm Durgesh Dutt Sinha 👋
+<p align="center"><a href="https://durgesh-portfolio.pages.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/OxDurgeshxO/OxDurgeshxO/main/assets/hero-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/OxDurgeshxO/OxDurgeshxO/main/assets/hero-light.svg"><img src="https://raw.githubusercontent.com/OxDurgeshxO/OxDurgeshxO/main/assets/hero-dark.svg" width="100%" alt="Durgesh Dutt Sinha. I build voice assistants, pose trackers and a Redis from scratch. AI/ML engineer, Pune. Open to AI/ML roles."></picture></a></p>
 
-<p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=20&duration=2800&pause=1000&color=38BDF8&center=true&vCenter=true&width=600&lines=AIML+Engineer+%26+Full-Stack+Architect;Realtime+Multimodal+AI+%26+Agent+Systems;3D+Interactive+Graphics+(WebGPU);High-Performance+Distributed+Systems" alt="Typing SVG" />
-</p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/OxDurgeshxO/OxDurgeshxO/main/assets/architecture-topology-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/OxDurgeshxO/OxDurgeshxO/main/assets/architecture-topology-light.svg" />
-    <img src="https://raw.githubusercontent.com/OxDurgeshxO/OxDurgeshxO/main/assets/architecture-topology-dark.svg" width="100%" alt="Durgesh Engineering Architecture Topology" />
-  </picture>
-</p>
-
-<p align="center">
-  <a href="https://durgesh-portfolio.pages.dev"><img src="https://img.shields.io/badge/Portfolio-durgesh--portfolio.pages.dev-0ea5e9?style=flat-square&logo=three.js&logoColor=white" alt="Portfolio" /></a>
-  <a href="https://www.linkedin.com/in/durgesh-dutt-s-4ba74924b"><img src="https://img.shields.io/badge/LinkedIn-Connect-0077b5?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
-  <a href="https://github.com/OxDurgeshxO"><img src="https://img.shields.io/badge/GitHub-OxDurgeshxO-181717?style=flat-square&logo=github&logoColor=white" alt="GitHub" /></a>
-  <a href="https://durgesh-portfolio.pages.dev/resume.pdf"><img src="https://img.shields.io/badge/Resume-View_CV-10b981?style=flat-square&logo=read-the-docs&logoColor=white" alt="Resume" /></a>
-</p>
-
----
+**[Portfolio](https://durgesh-portfolio.pages.dev)** &nbsp;·&nbsp; **[Resume](https://durgesh-portfolio.pages.dev/resume.pdf)** &nbsp;·&nbsp; **[LinkedIn](https://www.linkedin.com/in/durgesh-dutt-s-4ba74924b)**
 
 <!-- FOCUS:START -->
-> 🔭 **Currently Building:** [**antigravity-starforge-mcp**](https://github.com/OxDurgeshxO/antigravity-starforge-mcp) &mdash; *Shipping v0.4: an MCP server for GitHub Stars triage, with BM25 search, Release Radar, and a SEP-1865 `ui://` workbench*
+Currently building **[antigravity-starforge-mcp](https://github.com/OxDurgeshxO/antigravity-starforge-mcp)**. Shipping v0.4: an MCP server for GitHub Stars triage, with BM25 search, Release Radar, and a SEP-1865 `ui://` workbench.
 <!-- FOCUS:END -->
 
-### 🚀 Crown Jewel Engineering Projects
+<!-- Generated from data/projects.json by `npm run sync`. Edit the data, not this block. -->
+<!-- PROJECTS:START -->
+<p align="center">
+<a href="https://jarvis-assistant.durgeshdsinha.workers.dev/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/OxDurgeshxO/OxDurgeshxO/main/assets/card-jarvis-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/OxDurgeshxO/OxDurgeshxO/main/assets/card-jarvis-light.svg"><img src="https://raw.githubusercontent.com/OxDurgeshxO/OxDurgeshxO/main/assets/card-jarvis-dark.svg" width="400" alt="J.A.R.V.I.S.: Voice assistant with a sci-fi cockpit UI. Open the live demo."></picture></a>
+<a href="https://fitness-coach.durgeshdsinha.workers.dev/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/OxDurgeshxO/OxDurgeshxO/main/assets/card-fitness-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/OxDurgeshxO/OxDurgeshxO/main/assets/card-fitness-light.svg"><img src="https://raw.githubusercontent.com/OxDurgeshxO/OxDurgeshxO/main/assets/card-fitness-dark.svg" width="400" alt="Fitness coach: Counts reps and checks form from pose data. Open the live demo."></picture></a>
+<a href="https://github.com/OxDurgeshxO/mini-redis"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/OxDurgeshxO/OxDurgeshxO/main/assets/card-mini-redis-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/OxDurgeshxO/OxDurgeshxO/main/assets/card-mini-redis-light.svg"><img src="https://raw.githubusercontent.com/OxDurgeshxO/OxDurgeshxO/main/assets/card-mini-redis-dark.svg" width="400" alt="mini-redis: Redis rebuilt in TypeScript, down to the wire. Open the source."></picture></a>
+<a href="https://roleradar.durgeshdsinha.workers.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/OxDurgeshxO/OxDurgeshxO/main/assets/card-role-radar-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/OxDurgeshxO/OxDurgeshxO/main/assets/card-role-radar-light.svg"><img src="https://raw.githubusercontent.com/OxDurgeshxO/OxDurgeshxO/main/assets/card-role-radar-dark.svg" width="400" alt="RoleRadar: Scores a resume against 16 tech roles. Open the live demo."></picture></a>
+</p>
 
-<!-- NOTE: The projects table below is auto-generated from data/projects.json. Do NOT edit directly. Edit data/projects.json instead. -->
-<!-- PROJECTS_TABLE:START -->
-| Project | Domain | Stack | Highlights & Architecture | CI Status |
-| :--- | :--- | :--- | :--- | :--- |
-| [**durgesh-flagship-portfolio**](https://github.com/OxDurgeshxO/durgesh-flagship-portfolio)<br/>[🔗 *Live Demo*](https://durgesh-portfolio.pages.dev) | 3D Interactive Web / Personal Brand | Next.js, Three.js, WebGPU | WebGPU compute shader particle physics engine with WebGL2 fallback, BVH spatial raycast tree, decoupled dynamic client islands, 0-error quality gate. | [![CI](https://img.shields.io/github/actions/workflow/status/OxDurgeshxO/durgesh-flagship-portfolio/portfolio-quality.yml?label=CI&style=flat-square)](https://github.com/OxDurgeshxO/durgesh-flagship-portfolio/actions/workflows/portfolio-quality.yml) |
-| [**mini-redis**](https://github.com/OxDurgeshxO/mini-redis)<br/>[📦 *@oxdurgesh/mini-redis*](https://github.com/OxDurgeshxO/mini-redis) | Systems Programming / In-Memory Store | TypeScript, TCP, RESP3 | Wire-compatible in-memory database with RESP3 Maps/Sets, Append-Only File persistence engine with `BGREWRITEAOF`, Node SEA native binaries, 44k+ req/sec. | [![CI](https://img.shields.io/github/actions/workflow/status/OxDurgeshxO/mini-redis/ci.yml?label=CI&style=flat-square)](https://github.com/OxDurgeshxO/mini-redis/actions/workflows/ci.yml) |
-| [**fitness-platform-architecture**](https://github.com/OxDurgeshxO/fitness-platform-architecture)<br/>[🔗 *Live Demo*](https://fitness-coach.durgeshdsinha.workers.dev/) | Pose AI Engine & Biomechanics | TypeScript, MediaPipe, FSM | Headless `@oxdurgesh/pose-fsm` package, 3D Euclidean joint vector kinematics, knee valgus collapse detection, lumbar shear moment proxy, hysteresis FSM. | [![CI](https://img.shields.io/github/actions/workflow/status/OxDurgeshxO/fitness-platform-architecture/ci.yml?label=CI&style=flat-square)](https://github.com/OxDurgeshxO/fitness-platform-architecture/actions/workflows/ci.yml) |
-| [**jarvis-realtime-assistant**](https://github.com/OxDurgeshxO/jarvis-realtime-assistant)<br/>[🔗 *Live Demo*](https://jarvis-assistant.durgeshdsinha.workers.dev/) | Realtime Multimodal AI / Voice Agent | FastAPI, Gemini Live, WebSockets | Zero-allocation 24kHz linear PCM circular ring buffer processor, client-side VAD energy detection, reactive Iron Man HUD telemetry, automated CI. | [![CI](https://img.shields.io/github/actions/workflow/status/OxDurgeshxO/jarvis-realtime-assistant/deploy.yml?label=CI&style=flat-square)](https://github.com/OxDurgeshxO/jarvis-realtime-assistant/actions/workflows/deploy.yml) |
-| [**antigravity-starforge-mcp**](https://github.com/OxDurgeshxO/antigravity-starforge-mcp) | AI Agents / MCP Server | Node.js, MCP SDK, GraphQL | 13-tool MCP server (35 tools in unified server) for GitHub Stars & portfolio triage: BM25 search across up to 500 stars with LRU cache, release radar, confirmation-gated writes, SEP-1865 `ui://` workbench under a strict CSP. | [![CI](https://img.shields.io/github/actions/workflow/status/OxDurgeshxO/antigravity-starforge-mcp/ci.yml?label=CI&style=flat-square)](https://github.com/OxDurgeshxO/antigravity-starforge-mcp/actions/workflows/ci.yml) |
+Source for the demos above: [J.A.R.V.I.S.](https://github.com/OxDurgeshxO/jarvis-realtime-assistant), [Fitness coach](https://github.com/OxDurgeshxO/fitness-platform-architecture), [RoleRadar](https://github.com/OxDurgeshxO/RoleRadar)
 
-<details>
-<summary><b>📂 View 7 More Engineering Projects (Agents, Compilers, ML & 3D Tools)</b></summary>
-<br/>
+### More projects
 
-| Project | Domain | Stack | Highlights & Architecture | CI Status |
-| :--- | :--- | :--- | :--- | :--- |
-| [**jugaadlang (Contributor)**](https://github.com/JugaadLang/jugaadlang)<br/>[🔗 *Live Demo*](https://jugaadlang.netlify.app/) | Compilers / Programming Language | Python, Pratt Parser, WebAssembly | Open-source contribution to a Hindi-keyword programming language (AST interpreter, in-browser Web REPL). Improved the CLI help output with command descriptions and examples (merged PR #119). | [![CI](https://img.shields.io/github/actions/workflow/status/JugaadLang/jugaadlang/ci.yml?label=CI&style=flat-square)](https://github.com/JugaadLang/jugaadlang/actions/workflows/ci.yml) |
-| [**RoleRadar**](https://github.com/OxDurgeshxO/RoleRadar)<br/>[🔗 *Live Demo*](https://roleradar.durgeshdsinha.workers.dev) | Career Intelligence & ATS Resume Engine | Next.js 16, TypeScript, Drizzle ORM | Rule-based resume-to-role matching across 16 tech roles & 8 ATS checks, PDF/DOCX parsing via `unpdf` & `mammoth`, Cloudflare Workers + KV persistence, CodeQL SAST. | [![CI](https://img.shields.io/github/actions/workflow/status/OxDurgeshxO/RoleRadar/codeql.yml?label=CI&style=flat-square)](https://github.com/OxDurgeshxO/RoleRadar/actions/workflows/codeql.yml) |
-| [**trendsprout**](https://github.com/OxDurgeshxO/trendsprout)<br/>[🔗 *Live Demo*](https://trendsprout.durgeshdsinha.workers.dev) | AI Media Automation / Content Studio | React 19, TanStack Start, Vite | AI TikTok content generator, storyboards, automated audio/script pipelines, CodeQL SAST, Vitest suite. | [![CI](https://img.shields.io/github/actions/workflow/status/OxDurgeshxO/trendsprout/deploy.yml?label=CI&style=flat-square)](https://github.com/OxDurgeshxO/trendsprout/actions/workflows/deploy.yml) |
-| [**skillverse-3d (apps/skillverse)**](https://github.com/OxDurgeshxO/durgesh-flagship-portfolio)<br/>[🔗 *Live Demo*](https://skillverse-3d.durgeshdsinha.workers.dev/) | 3D Spatial Visualization / Tech Navigator | Three.js, WebGL, Vite 8 | Interactive 3D spatial tech stack navigator hosted from `apps/skillverse` in `durgesh-flagship-portfolio`, custom camera physics, deployed on Cloudflare Workers. | [![CI](https://img.shields.io/github/actions/workflow/status/OxDurgeshxO/durgesh-flagship-portfolio/portfolio-quality.yml?label=CI&style=flat-square)](https://github.com/OxDurgeshxO/durgesh-flagship-portfolio/actions/workflows/portfolio-quality.yml) |
-| [**MarketMatch-AI**](https://github.com/OxDurgeshxO/MarketMatch-AI)<br/>[🔗 *Live Demo*](https://marketmatch-ai.durgeshdsinha.workers.dev/) | Retail Customer Analytics / Unsupervised ML | Streamlit, Scikit-Learn, Plotly | RFM segmentation, K-Means & DBSCAN clustering, Silhouette validation, Nearest Neighbors recommendation. | [![CI](https://img.shields.io/github/actions/workflow/status/OxDurgeshxO/MarketMatch-AI/ci.yml?label=CI&style=flat-square)](https://github.com/OxDurgeshxO/MarketMatch-AI/actions/workflows/ci.yml) |
-| [**bank-churn-prediction-studio**](https://github.com/OxDurgeshxO/bank-churn-prediction-studio)<br/>[🔗 *Live Demo*](https://bank-churn-prediction-studio-mrl8whyxpnhkyfvfwmtqwq.streamlit.app/) | Financial Risk Classification / Explainable ML | Streamlit, XGBoost, SHAP | Imbalanced data handling with SMOTE, ROC-AUC metric optimization, SHAP tree explainability, fintech dashboard. | [![CI](https://img.shields.io/github/actions/workflow/status/OxDurgeshxO/bank-churn-prediction-studio/ci.yml?label=CI&style=flat-square)](https://github.com/OxDurgeshxO/bank-churn-prediction-studio/actions/workflows/ci.yml) |
-| [**CNN-STREAMLIT**](https://github.com/OxDurgeshxO/CNN-STREAMLIT)<br/>[🔗 *Live Demo*](https://cnn-fashion-classifier.durgeshdsinha.workers.dev/) | Deep Learning / Computer Vision Studio | TensorFlow/Keras, Streamlit, NumPy | Fashion-MNIST CNN (89.3% test accuracy on 10,000 test images), zero-dependency vectorized NumPy forward pass running in the browser via stlite on Cloudflare Workers. | [![CI](https://img.shields.io/github/actions/workflow/status/OxDurgeshxO/CNN-STREAMLIT/ci.yml?label=CI&style=flat-square)](https://github.com/OxDurgeshxO/CNN-STREAMLIT/actions/workflows/ci.yml) |
+- **[antigravity-starforge-mcp](https://github.com/OxDurgeshxO/antigravity-starforge-mcp)**: An MCP server for sorting GitHub stars, with search, a release radar and edits that wait for your confirmation.
+- **[durgesh-flagship-portfolio](https://github.com/OxDurgeshxO/durgesh-flagship-portfolio)**: My portfolio, with a 3D robot guide built in Three.js. [Live demo](https://durgesh-portfolio.pages.dev)
+- **[skillverse-3d](https://github.com/OxDurgeshxO/durgesh-flagship-portfolio)**: A 3D galaxy of tech skills you can orbit. [Live demo](https://skillverse-3d.durgeshdsinha.workers.dev/)
+- **[trendsprout](https://github.com/OxDurgeshxO/trendsprout)**: Plans TikTok videos: concepts, hooks, captions and hashtags. [Live demo](https://trendsprout.durgeshdsinha.workers.dev)
+- **[MarketMatch-AI](https://github.com/OxDurgeshxO/MarketMatch-AI)**: Groups retail customers with K-Means and DBSCAN, then finds lookalikes. [Live demo](https://marketmatch-ai.durgeshdsinha.workers.dev/)
+- **[bank-churn-prediction-studio](https://github.com/OxDurgeshxO/bank-churn-prediction-studio)**: Predicts which bank customers will leave and uses SHAP to show why. [Live demo](https://bank-churn-prediction-studio-mrl8whyxpnhkyfvfwmtqwq.streamlit.app/)
+- **[CNN-STREAMLIT](https://github.com/OxDurgeshxO/CNN-STREAMLIT)**: Classifies clothing photos in your browser, with 89.3% test accuracy on Fashion-MNIST. [Live demo](https://cnn-fashion-classifier.durgeshdsinha.workers.dev/)
+- **[jugaadlang](https://github.com/JugaadLang/jugaadlang)**: A Hindi-keyword programming language. I contributed clearer CLI help ([merged PR](https://github.com/JugaadLang/jugaadlang/pull/119)). [Live demo](https://jugaadlang.netlify.app/)
+<!-- PROJECTS:END -->
 
-</details>
-<!-- PROJECTS_TABLE:END -->
-
----
-
-### 📚 Technical Architecture & Deep-Dives
+### Write-ups
 
 <!-- ARTICLES:START -->
-- 📝 **[Building Wire-Compatible In-Memory Database from Scratch: RESP3, Sockets & Node SEA](https://github.com/OxDurgeshxO/mini-redis/blob/main/docs/ARCHITECTURE.md)** &mdash; `Systems Programming / Database Internals` <sub>2026-11</sub>
-- 📝 **[Zero-Allocation Audio Streaming: 24kHz Linear PCM Circular Ring Buffers with Gemini Live](https://github.com/OxDurgeshxO/jarvis-realtime-assistant/blob/main/docs/CASE_STUDY_GEMINI_LIVE.md)** &mdash; `Realtime AI / Web Audio API` <sub>2026-11</sub>
-- 📝 **[In-Browser Biomechanics: 3D Euclidean Joint Kinematics & Hysteresis State Machines](https://github.com/OxDurgeshxO/fitness-platform-architecture#2-real-time-computer-vision-pose-estimation-pipeline)** &mdash; `Pose AI / 3D Kinematics` <sub>2026-11</sub>
-- 📝 **[WebGPU Compute Shaders vs WebGL2: Particle Physics & BVH Spatial Partitioning in Three.js](https://github.com/OxDurgeshxO/durgesh-flagship-portfolio/blob/main/docs/CASE_STUDY_3D_CYBERBOT.md)** &mdash; `Interactive 3D / WebGPU WGSL` <sub>2026-11</sub>
+- [How mini-redis works: RESP3, sockets and persistence](https://github.com/OxDurgeshxO/mini-redis/blob/main/docs/ARCHITECTURE.md)
+- [Streaming voice with the Gemini Live API](https://github.com/OxDurgeshxO/jarvis-realtime-assistant/blob/main/docs/CASE_STUDY_GEMINI_LIVE.md)
+- [The fitness coach's pose estimation pipeline](https://github.com/OxDurgeshxO/fitness-platform-architecture#2-real-time-computer-vision-pose-estimation-pipeline)
+- [CyberBot: an interactive 3D robot in Three.js](https://github.com/OxDurgeshxO/durgesh-flagship-portfolio/blob/main/docs/CASE_STUDY_3D_CYBERBOT.md)
 <!-- ARTICLES:END -->
 
----
-
-### ⚡ Recent Public Activity
-
-<!-- NOTE: Recent activity below is auto-generated via GitHub Events API. -->
-<!-- ACTIVITY:START -->
-- 🚀 **2026-12-20** &mdash; Pushed to [`OxDurgeshxO/durgesh-flagship-portfolio`](https://github.com/OxDurgeshxO/durgesh-flagship-portfolio): [*fix: stop accepting every pages.dev site on the contact form (#62)*](https://github.com/OxDurgeshxO/durgesh-flagship-portfolio/commit/23b702f99d26f8adb5591188c737e4a5304f075f)
-- 🚀 **2026-12-20** &mdash; Pushed to [`OxDurgeshxO/fitness-platform-architecture`](https://github.com/OxDurgeshxO/fitness-platform-architecture): [*fix: require an admin login and a real secret in production (#62)*](https://github.com/OxDurgeshxO/fitness-platform-architecture/commit/001832441f9ed03b758c27b72636de625d688996)
-- 🚀 **2026-12-20** &mdash; Pushed to [`OxDurgeshxO/RoleRadar`](https://github.com/OxDurgeshxO/RoleRadar): [*fix: keep resume text private and rate limit analysis (#35)*](https://github.com/OxDurgeshxO/RoleRadar/commit/b30444f02d5d919cafcf8ebb49b14ea0084d1b4c)
-- 🚀 **2026-12-20** &mdash; Pushed to [`OxDurgeshxO/MarketMatch-AI`](https://github.com/OxDurgeshxO/MarketMatch-AI): [*ci: add shared checks (#22)*](https://github.com/OxDurgeshxO/MarketMatch-AI/commit/fc29d052345e3488e87a6f63a447385f1ff72f93)
-- 🚀 **2026-12-20** &mdash; Pushed to [`OxDurgeshxO/.github`](https://github.com/OxDurgeshxO/.github): [*docs: simplify tooling names in policy and governance (#16)*](https://github.com/OxDurgeshxO/.github/commit/e70c1e513d3f9f8766245c6a6e81c3a0a152eee0)
-<!-- ACTIVITY:END -->
-
----
-
-### 🛠️ Core Technical Competencies
-
-- **Artificial Intelligence & Agents:** MCP Servers (Streamable HTTP, SEP-1865 `ui://` Apps), Gemini Live API (AudioWorklet PCM), TensorFlow/Keras, Scikit-Learn, XGBoost, Whisper STT, SHAP, LangChain, Antigravity Agent Swarms
-- **Systems & Compilers:** Node SEA Standalone Binaries, RESP2/RESP3 Protocol Sockets, AOF Write-Ahead Logging, Pratt Parsing, Bytecode VMs, WebSockets
-- **Full-Stack & Cloud:** Python (FastAPI), TypeScript, React 19, Next.js (Partial Prerendering), Drizzle ORM, PostgreSQL, Docker GHCR, Cloudflare Workers & Pages
-- **3D & Creative Engineering:** Three.js, WebGPU Compute Shaders (WGSL), BVH Raycast Acceleration, WebGL, GSAP Motion, Tailwind CSS v4
-
----
-
-### 📊 GitHub Activity & Metrics
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/OxDurgeshxO/OxDurgeshxO/main/stats/github-stats-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/OxDurgeshxO/OxDurgeshxO/main/stats/github-stats-light.svg" />
-    <img src="https://raw.githubusercontent.com/OxDurgeshxO/OxDurgeshxO/main/stats/github-stats-dark.svg" width="48%" alt="Durgesh's GitHub Stats" />
-  </picture>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/OxDurgeshxO/OxDurgeshxO/main/stats/top-langs-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/OxDurgeshxO/OxDurgeshxO/main/stats/top-langs-light.svg" />
-    <img src="https://raw.githubusercontent.com/OxDurgeshxO/OxDurgeshxO/main/stats/top-langs-dark.svg" width="48%" alt="Top Languages" />
-  </picture>
-</p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/OxDurgeshxO/OxDurgeshxO/main/stats/streak-stats-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/OxDurgeshxO/OxDurgeshxO/main/stats/streak-stats-light.svg" />
-    <img src="https://raw.githubusercontent.com/OxDurgeshxO/OxDurgeshxO/main/stats/streak-stats-dark.svg" width="97%" alt="GitHub Streak" />
-  </picture>
-</p>
-
----
-
-<p align="center">
-  <sub>Engineered with precision by <b>Durgesh Dutt Sinha</b>. Open to impactful roles in AIML Engineering & Systems Architecture.</sub>
-</p>
-
-<!-- LAST_UPDATED:START -->
-<p align="center">
-  <sub>⚡ Last synchronized: <b>2026-12-22 00:46 UTC</b></sub>
-</p>
-<!-- LAST_UPDATED:END -->
+<!-- SKYLINE:START -->
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/OxDurgeshxO/OxDurgeshxO/main/assets/skyline-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/OxDurgeshxO/OxDurgeshxO/main/assets/skyline-light.svg"><img src="https://raw.githubusercontent.com/OxDurgeshxO/OxDurgeshxO/main/assets/skyline-dark.svg" width="100%" alt="761 GitHub contributions in the past year, with the last 26 weeks drawn as a skyline"></picture></p>
+<!-- SKYLINE:END -->

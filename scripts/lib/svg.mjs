@@ -1,6 +1,5 @@
 import { escapeXml } from './escape.mjs';
-
-const FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, sans-serif";
+import { SPACE_GROTESK } from './font.mjs';
 
 /**
  * Templates are authored once with a dark `:root` palette plus an
@@ -20,194 +19,123 @@ export function themeVariant(svg, mode) {
   throw new Error(`Unknown theme mode: ${mode}`);
 }
 
-export function generateStatsSvg({ username, publicRepos, liveDemos, packages, totalCommits, totalPRs }) {
-  const rows = [
-    ['#7aa2f7', 'Public Repositories:', publicRepos],
-    ['#9ece6a', 'Live Demos Deployed:', liveDemos],
-    ['#e0af68', 'Packages Published:', packages],
-    ['#bb9af7', 'Commits (Past Year):', totalCommits],
-    ['#7dcfff', 'Pull Requests:', totalPRs],
-  ];
-  const body = rows.map(([color, label, value], i) => `
-    <g transform="translate(0, ${i * 25})">
-      <circle cx="6" cy="6" r="5" fill="${color}"/>
-      <text x="25" y="10" class="label">${escapeXml(label)}</text>
-      <text x="320" y="10" class="stat">${escapeXml(value)}</text>
-    </g>`).join('');
-
-  return `<svg width="495" height="195" viewBox="0 0 495 195" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <style>
-    :root {
-      --bg: #1a1b27;
-      --border: #24283b;
-      --title: #70a5fd;
-      --label: #a9b1d6;
-      --stat: #38bdf8;
-    }
+// Dark values are the portfolio's "Neural Signal" theme; light ones are the same
+// hues darkened until text passes WCAG AA on a white card.
+const PALETTE = `
+    :root { --canvas: #08090c; --card: #101318; --line: #232c36; --text: #f2f5f7; --body: #c3cbd4; --muted: #8d99a6; --teal: #5eead4; --sky: #7dd3fc; --ray: .13; }
     @media (prefers-color-scheme: light) {
-      :root {
-        --bg: #f8fafc;
-        --border: #e2e8f0;
-        --title: #0284c7;
-        --label: #475569;
-        --stat: #0f172a;
-      }
-    }
-    .card-bg { fill: var(--bg); stroke: var(--border); }
-    .title { font: 700 18px ${FONT}; fill: var(--title); }
-    .label { font: 400 14px ${FONT}; fill: var(--label); }
-    .stat { font: 700 14px ${FONT}; fill: var(--stat); }
+      :root { --canvas: #eef6f5; --card: #ffffff; --line: #d3dee1; --text: #0c1b1f; --body: #33474d; --muted: #53666d; --teal: #0f766e; --sky: #0369a1; --ray: .06; }
+    }`;
+
+/**
+ * Wrap artwork in the shared palette, fonts and rounded frame. Without CSS
+ * animation every drawing must still be a complete picture, because that is
+ * what a visitor who prefers reduced motion gets.
+ */
+export function frame({ width, height, label, css = '', fill = 'card', body }) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${escapeXml(label)}">
+  <style>${PALETTE}
+    @font-face { font-family: 'SG'; font-weight: 300 700; src: url(data:font/woff2;base64,${SPACE_GROTESK}) format('woff2'); }
+    text { font-family: 'SG', 'Segoe UI', system-ui, sans-serif; fill: var(--text); }
+    .mono, .mono tspan { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace; }
+    .body { fill: var(--body); } .muted { fill: var(--muted); } .teal { fill: var(--teal); } .sky { fill: var(--sky); } .line { fill: var(--line); } .card { fill: var(--card); }
+    ${css}
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
   </style>
-  <rect x="0.5" y="0.5" rx="10" height="194" width="494" class="card-bg" stroke-width="1"/>
-  <g transform="translate(25, 35)">
-    <text x="0" y="0" class="title">${escapeXml(username)}'s GitHub Stats</text>
+  <clipPath id="frame"><rect width="${width}" height="${height}" rx="12"/></clipPath>
+  <g clip-path="url(#frame)">
+    <rect width="${width}" height="${height}" style="fill: var(--${fill})"/>
+    ${body}
   </g>
-  <g transform="translate(25, 70)">${body}
-  </g>
+  <rect x=".5" y=".5" width="${width - 1}" height="${height - 1}" rx="11.5" fill="none" style="stroke: var(--line)"/>
 </svg>
 `;
 }
 
-export function aggregateLanguages(repos) {
-  const langMap = new Map();
-  for (const repo of repos) {
-    for (const edge of repo.languages?.edges ?? []) {
-      const { name, color } = edge.node;
-      const entry = langMap.get(name) ?? { name, color, size: 0 };
-      entry.size += edge.size;
-      langMap.set(name, entry);
-    }
-  }
-  return [...langMap.values()].sort((a, b) => b.size - a.size);
-}
+// [angle from vertical in degrees, half-width in degrees, colour]
+const RAYS = [
+  [-68, 3.2, 'teal'], [-56, 1.4, 'sky'], [-47, 4, 'teal'], [-35, 1.8, 'teal'], [-27, 3, 'sky'], [-17, 1.4, 'teal'], [-8, 2.6, 'teal'],
+  [2, 1.6, 'sky'], [10, 3.4, 'teal'], [21, 1.6, 'teal'], [30, 3, 'sky'], [41, 2, 'teal'], [51, 3.8, 'teal'], [63, 1.8, 'sky'], [71, 3, 'teal'],
+];
 
-export function generateTopLangsSvg(languages) {
-  const top = languages.slice(0, 5);
-  const totalSize = languages.reduce((acc, l) => acc + l.size, 0) || 1;
-  const withPct = top.map(l => ({ ...l, pct: (l.size / totalSize) * 100 }));
+/** Banner: light rays from the portfolio's hero behind the name and one plain sentence. */
+export function heroSvg({ name, lines, role, status }) {
+  const [cx, cy, length] = [423, -70, 1100];
+  const point = deg => {
+    const a = (deg * Math.PI) / 180;
+    return `${(cx + length * Math.sin(a)).toFixed(0)},${(cy + length * Math.cos(a)).toFixed(0)}`;
+  };
+  // Nested wedges give each ray a soft edge without a blur filter.
+  const rays = RAYS.map(([deg, half, colour], i) => {
+    const wedges = [1.5, 1.25, 1, 0.75, 0.5, 0.25].map(k => `<polygon points="${cx},${cy} ${point(deg - half * k)} ${point(deg + half * k)}"/>`).join('');
+    return `<g class="ray" style="fill: url(#${colour}); animation-delay: -${((i * 2.3) % 9).toFixed(1)}s">${wedges}</g>`;
+  }).join('\n    ');
+  const gradient = id => `<radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="${cx}" cy="${cy}" r="560"><stop offset=".1" style="stop-color: var(--${id}); stop-opacity: var(--ray)"/><stop offset="1" style="stop-color: var(--${id}); stop-opacity: 0"/></radialGradient>`;
 
-  let barX = 0;
-  const bars = withPct.map(l => {
-    const width = (l.pct / 100) * 440;
-    const rect = `<rect x="${barX.toFixed(1)}" y="0" width="${width.toFixed(1)}" height="10" fill="${escapeXml(l.color || '#858585')}"/>`;
-    barX += width;
-    return rect;
-  }).join('');
-
-  const item = (l, x, y) => `
-    <g transform="translate(${x}, ${y})">
-      <circle cx="6" cy="6" r="5" fill="${escapeXml(l.color || '#858585')}"/>
-      <text x="22" y="10" class="label">${escapeXml(l.name)}</text>
-      <text x="160" y="10" class="stat">${l.pct.toFixed(1)}%</text>
-    </g>`;
-  const list = withPct.map((l, i) => (i < 3 ? item(l, 0, i * 24) : item(l, 220, (i - 3) * 24))).join('');
-
-  return `<svg width="495" height="195" viewBox="0 0 495 195" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <style>
-    :root {
-      --bg: #1a1b27;
-      --border: #24283b;
-      --track: #24283b;
-      --title: #70a5fd;
-      --label: #a9b1d6;
-      --stat: #38bdf8;
-    }
-    @media (prefers-color-scheme: light) {
-      :root {
-        --bg: #f8fafc;
-        --border: #e2e8f0;
-        --track: #e2e8f0;
-        --title: #0284c7;
-        --label: #475569;
-        --stat: #0f172a;
-      }
-    }
-    .card-bg { fill: var(--bg); stroke: var(--border); }
-    .bar-track { fill: var(--track); }
-    .title { font: 700 18px ${FONT}; fill: var(--title); }
-    .label { font: 400 13px ${FONT}; fill: var(--label); }
-    .stat { font: 700 13px ${FONT}; fill: var(--stat); }
-  </style>
-  <rect x="0.5" y="0.5" rx="10" height="194" width="494" class="card-bg" stroke-width="1"/>
-  <g transform="translate(25, 35)">
-    <text x="0" y="0" class="title">Most Used Languages</text>
-  </g>
-  <clipPath id="bar-clip"><rect x="0" y="0" width="440" height="10" rx="5"/></clipPath>
-  <g transform="translate(25, 55)">
-    <rect x="0" y="0" width="440" height="10" rx="5" class="bar-track"/>
-    <g clip-path="url(#bar-clip)">${bars}</g>
-  </g>
-  <g transform="translate(25, 85)">${list}
-  </g>
-</svg>
-`;
+  return frame({
+    width: 846,
+    height: 330,
+    fill: 'canvas',
+    label: `${name}. ${lines.join(' ')} ${role}. ${status}.`,
+    css: `.ray { animation: ray 9s ease-in-out infinite; } @keyframes ray { 50% { opacity: .25; } }`,
+    body: `<defs>${gradient('teal')}${gradient('sky')}</defs>
+    ${rays}
+    <text x="40" y="136" font-size="84" font-weight="500" letter-spacing="-2.5">${escapeXml(name)}</text>
+    ${lines.map((l, i) => `<text x="43" y="${194 + i * 42}" font-size="32" class="body">${escapeXml(l)}</text>`).join('\n    ')}
+    <text x="43" y="296" font-size="21" class="teal">${escapeXml(role)}</text>
+    <text x="803" y="296" font-size="21" class="body" text-anchor="end">${escapeXml(status)}</text>`,
+  });
 }
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-export function formatShortDate(d) {
-  if (!d) return '';
-  const [, m, day] = d.split('-');
-  return `${MONTHS[Number(m) - 1]} ${Number(day)}`;
-}
+const SKYLINE_WEEKS = 26;
 
-export function generateStreakSvg({ total, currentStreak, longestStreak, currentStreakStart, currentStreakEnd }) {
-  const range = currentStreak > 0 ? `${formatShortDate(currentStreakStart)} - ${formatShortDate(currentStreakEnd)}` : 'Inactive';
+/**
+ * Recent weekly contribution totals drawn as buildings. Heights are linear, so
+ * a week with twice the contributions is twice as tall.
+ * @param {{total: number, weeks: {start: string, count: number}[]}} data
+ */
+export function skylineSvg({ total, weeks }) {
+  const shown = weeks.slice(-SKYLINE_WEEKS);
+  const [left, ground, tallest, step, width] = [352, 166, 134, 17.5, 14];
+  const max = Math.max(1, ...shown.map(w => w.count));
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 495 195" width="495" height="195">
-  <style>
-    :root {
-      --bg: #1a1b27;
-      --border: #24283b;
-      --line: #24283b;
-      --title: #70a5fd;
-      --label: #38bdae;
-      --num: #70a5fd;
-      --curr: #bf91f3;
-      --ring: #70a5fd;
-    }
-    @media (prefers-color-scheme: light) {
-      :root {
-        --bg: #f8fafc;
-        --border: #e2e8f0;
-        --line: #e2e8f0;
-        --title: #0369a1;
-        --label: #0d9488;
-        --num: #0284c7;
-        --curr: #7c3aed;
-        --ring: #0284c7;
+  const buildings = shown.map(({ count }, i) => {
+    const x = left + i * step;
+    const h = count ? Math.max(4, Math.round((count / max) * tallest)) : 2;
+    // Windows, lit in a fixed pattern so an unchanged week redraws identically.
+    let windows = '';
+    for (let row = 0; row < Math.floor((h - 8) / 11); row++) {
+      for (let col = 0; col < 2; col++) {
+        const seed = (i * 7 + row * 5 + col * 3) % 8;
+        if (seed < 5) windows += `<rect x="${(x + 2.5 + col * 5.5).toFixed(1)}" y="${ground - h + 7 + row * 11}" width="3.5" height="5" class="win${seed === 0 ? ' blink' : ''}" style="animation-delay: -${(row * 1.7 + i) % 7}s"/>`;
       }
     }
-    .card-bg { fill: var(--bg); stroke: var(--border); }
-    .div-line { stroke: var(--line); }
-    .ring-line { stroke: var(--ring); }
-    .title { font: 700 14px ${FONT}; fill: var(--title); }
-    .label { font: 400 12px ${FONT}; fill: var(--label); }
-    .num { font: 700 28px ${FONT}; fill: var(--num); }
-    .curr { font: 700 28px ${FONT}; fill: var(--curr); }
-    .curr-label { font: 700 14px ${FONT}; fill: var(--curr); }
-  </style>
-  <rect x="0.5" y="0.5" rx="8" height="194" width="494" class="card-bg" stroke-width="1"/>
-  <line x1="165" y1="28" x2="165" y2="170" class="div-line" stroke-width="1"/>
-  <line x1="330" y1="28" x2="330" y2="170" class="div-line" stroke-width="1"/>
+    return `<g class="rise" style="animation-delay: ${(i * 0.035).toFixed(2)}s"><rect x="${x.toFixed(1)}" y="${ground - h}" width="${width}" height="${h}" class="${count ? 'teal' : 'line'}"/>${windows}</g>`;
+  }).join('\n    ');
 
-  <g transform="translate(82.5, 48)">
-    <text x="0" y="32" text-anchor="middle" class="num">${Number(total)}</text>
-    <text x="0" y="65" text-anchor="middle" class="title">Total Contributions</text>
-    <text x="0" y="90" text-anchor="middle" class="label">Past Year</text>
-  </g>
+  const month = w => MONTHS[Number(w.start.slice(5, 7)) - 1];
+  const labels = shown
+    .map((w, i) => ({ i, name: month(w), first: i === 0 || month(w) !== month(shown[i - 1]) }))
+    // Skip a label that would run into the next month's.
+    .filter((l, n, all) => l.first && !all.slice(n + 1, n + 3).some(next => next.first))
+    .map(l => `<text x="${(left + l.i * step).toFixed(1)}" y="188" font-size="14" class="muted">${l.name}</text>`)
+    .join('');
 
-  <g transform="translate(247.5, 48)">
-    <circle cx="0" cy="22" r="38" fill="none" class="ring-line" stroke-width="4"/>
-    <text x="0" y="32" text-anchor="middle" class="curr">${Number(currentStreak)}</text>
-    <text x="0" y="80" text-anchor="middle" class="curr-label">Current Streak</text>
-    <text x="0" y="102" text-anchor="middle" class="label">${escapeXml(range)}</text>
-  </g>
-
-  <g transform="translate(412.5, 48)">
-    <text x="0" y="32" text-anchor="middle" class="num">${Number(longestStreak)}</text>
-    <text x="0" y="65" text-anchor="middle" class="title">Longest Streak</text>
-    <text x="0" y="90" text-anchor="middle" class="label">Past Year</text>
-  </g>
-</svg>
-`;
+  return frame({
+    width: 846,
+    height: 206,
+    label: skylineLabel({ total }),
+    css: `.win { fill: var(--card); opacity: .55; } .blink { animation: blink 7s steps(1) infinite; } @keyframes blink { 70% { opacity: 0; } }
+    .rise { transform-origin: 0 ${ground}px; animation: rise .7s cubic-bezier(.2,.8,.2,1) backwards; } @keyframes rise { from { transform: scaleY(0); } }`,
+    body: `<text x="40" y="108" font-size="80" font-weight="500" letter-spacing="1">${Number(total).toLocaleString('en-US')}</text>
+    <text x="43" y="142" font-size="20" class="body">contributions this past year</text>
+    <text x="43" y="168" font-size="15" class="muted">Last ${shown.length} weeks shown</text>
+    ${buildings}
+    <rect x="${left - 6}" y="${ground}" width="${(shown.length * step + 8).toFixed(1)}" height="1.5" class="line"/>
+    ${labels}`,
+  });
 }
+
+export const skylineLabel = ({ total }) =>
+  `${Number(total).toLocaleString('en-US')} GitHub contributions in the past year, with the last ${SKYLINE_WEEKS} weeks drawn as a skyline`;
