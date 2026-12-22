@@ -1,0 +1,2 @@
+# Same line endings everywhere: the README tests and the sync compare exact text.
+* text=auto eol=lf
