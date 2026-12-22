@@ -39,7 +39,7 @@ const CONTRIBUTIONS_QUERY = `
 /** The past year's contribution total and a count per calendar week, oldest first. */
 export async function fetchContributions(login, token) {
   const { user } = await graphql(CONTRIBUTIONS_QUERY, { login }, token);
-  if (!user) throw new Error(`GitHub user '${login}' not found`);
+  if (!user) throw new Error('GitHub user not found');
   const { totalContributions, weeks } = user.contributionsCollection.contributionCalendar;
   return { total: totalContributions, weeks: summariseWeeks(weeks) };
 }

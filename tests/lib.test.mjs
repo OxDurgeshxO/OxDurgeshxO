@@ -15,9 +15,9 @@ test('escapeXml neutralises markup', () => {
   assert.equal(escapeXml(`<a & "b" 'c'>`), '&lt;a &amp; &quot;b&quot; &apos;c&apos;&gt;');
 });
 
-test('escapeCell neutralises pipes, tags and newlines but keeps code', () => {
-  assert.equal(escapeCell('a | b\nc <x>'), 'a \\| b c &lt;x&gt;');
-  assert.equal(escapeCell('keeps `code`'), 'keeps `code`');
+test('escapeCell neutralises tags and newlines but keeps Markdown', () => {
+  assert.equal(escapeCell('a | b\nc <x>'), 'a | b c &lt;x&gt;');
+  assert.equal(escapeCell('keeps `a\\b|c` and \\*'), 'keeps `a\\b|c` and \\*');
 });
 
 test('themeVariant flattens dark and light palettes', () => {
@@ -98,7 +98,7 @@ test('projects: cards link to the demo or else the repo, the rest become a list'
   assert.match(out, /<a href="https:\/\/a\.dev"><picture>.*card-jarvis-dark\.svg/);
   assert.match(out, /<a href="https:\/\/github\.com\/o\/b"><picture>.*alt="B: Does &quot;b&quot;\. Open the source\."/);
   assert.ok(out.includes('Source for the demos above: [A](https://github.com/o/a)'));
-  assert.ok(out.includes('- **[C](https://github.com/o/c)**: x \\| y'));
+  assert.ok(out.includes('- **[C](https://github.com/o/c)**: x | y'));
 });
 
 test('renderFocus is a sentence, or nothing when status is missing', () => {
@@ -146,7 +146,7 @@ test('link health: issues open at threshold and close on recovery', () => {
   const title = issueTitle(entry);
   const plan = planIssues({ 'demo:p': entry }, [{ number: 1, title: 'unrelated' }]);
   assert.deepEqual(plan.toOpen.map(i => i.title), [title]);
-  assert.ok(plan.toOpen[0].body.includes('https://p.dev'));
+  assert.equal(plan.toOpen[0].body.split('\n')[2], '- URL: https://p.dev');
   assert.equal(plan.toClose.length, 0);
   assert.equal(planIssues({ 'demo:p': entry }, [{ number: 2, title }]).toOpen.length, 0);
   assert.equal(planIssues({ 'demo:p': { ...entry, failures: 1 } }, []).toOpen.length, 0);
