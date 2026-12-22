@@ -11,13 +11,12 @@ export function escapeXml(value) {
 }
 
 /**
- * Escape text for inline Markdown prose: neutralises pipes, raw HTML angle
- * brackets and newlines. Backtick code and links in curated data are preserved.
+ * Escape text for inline Markdown prose: neutralises raw HTML angle brackets and
+ * newlines. Other Markdown in curated data is preserved. Not for table cells: pipes are kept.
  */
 export function escapeCell(value) {
   return String(value ?? '')
     .replace(/\r?\n/g, ' ')
-    .replace(/\|/g, '\\|')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .trim();

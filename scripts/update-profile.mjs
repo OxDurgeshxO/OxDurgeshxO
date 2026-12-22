@@ -56,7 +56,7 @@ function applyDispatchInputs() {
   const project = process.env.INPUT_FOCUS_PROJECT?.trim();
   if (!project) return;
   const url = process.env.INPUT_FOCUS_URL?.trim() || `https://github.com/${USERNAME}/${project}`;
-  if (!url.startsWith('https://')) throw new Error(`focus_url must start with https:// (got '${url}')`);
+  if (!url.startsWith('https://')) throw new Error('focus_url must start with https://');
   const status = { project, focus: process.env.INPUT_FOCUS_TEXT?.trim() || 'Active engineering milestone', url };
   writeIfChanged(P.status, `${JSON.stringify(status, null, 2)}\n`);
   console.log(`Updated data/status.json from dispatch inputs: ${project}`);
@@ -138,6 +138,7 @@ async function main() {
 }
 
 main().catch(err => {
-  console.error('Fatal:', err);
+  // API errors are caught earlier. The stack leaves out the error's `cause` and other fields.
+  console.error('Fatal:', err.stack);
   process.exit(1);
 });
