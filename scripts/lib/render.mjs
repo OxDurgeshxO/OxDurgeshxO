@@ -15,6 +15,9 @@ export function replaceSlot(content, name, inner) {
   return content.replace(regex, () => `<!-- ${name}:START -->\n${inner}\n<!-- ${name}:END -->`);
 }
 
+/** https links that cannot break out of the HTML or Markdown they are put in. */
+export const SAFE_URL = /^https:\/\/[^\s"'<>()]+$/;
+
 export const REQUIRED_PROJECT_FIELDS = ['name', 'repo', 'summary'];
 
 export function validateProjects(projects) {
@@ -24,7 +27,7 @@ export function validateProjects(projects) {
       if (!p[field]) throw new Error(`Project at index ${i} (${p.name || 'unnamed'}) is missing required field: '${field}'`);
     }
     if (!/^[\w.-]+\/[\w.-]+$/.test(p.repo)) throw new Error(`Project '${p.name}' has invalid repo slug '${p.repo}'`);
-    if (p.demo && !p.demo.startsWith('https://')) throw new Error(`Project '${p.name}' demo must use https://`);
+    if (p.demo && !SAFE_URL.test(p.demo)) throw new Error(`Project '${p.name}' demo must be an https:// link without spaces, quotes or brackets`);
   });
   return projects;
 }

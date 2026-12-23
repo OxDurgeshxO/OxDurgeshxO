@@ -10,13 +10,13 @@
     "name": "Fitness coach",
     "repo": "OxDurgeshxO/fitness-platform-architecture",
     "demo": "https://fitness-coach.durgeshdsinha.workers.dev/",
-    "summary": "Counts reps and checks form from pose data",
+    "summary": "Fitness demo and a tested rep-counting library",
     "card": "fitness"
   },
   {
     "name": "mini-redis",
     "repo": "OxDurgeshxO/mini-redis",
-    "summary": "Redis rebuilt in TypeScript, down to the wire",
+    "summary": "A small Redis-style server in TypeScript",
     "card": "mini-redis"
   },
   {
@@ -29,7 +29,7 @@
   {
     "name": "antigravity-starforge-mcp",
     "repo": "OxDurgeshxO/antigravity-starforge-mcp",
-    "summary": "An MCP server for sorting GitHub stars, with search, a release radar and edits that wait for your confirmation."
+    "summary": "An MCP server for sorting GitHub stars, with search and a release radar."
   },
   {
     "name": "durgesh-flagship-portfolio",
@@ -53,7 +53,7 @@
     "name": "MarketMatch-AI",
     "repo": "OxDurgeshxO/MarketMatch-AI",
     "demo": "https://marketmatch-ai.durgeshdsinha.workers.dev/",
-    "summary": "Groups retail customers with K-Means and DBSCAN, then finds lookalikes."
+    "summary": "Groups retail customers with K-Means, using synthetic data."
   },
   {
     "name": "bank-churn-prediction-studio",
@@ -65,7 +65,7 @@
     "name": "CNN-STREAMLIT",
     "repo": "OxDurgeshxO/CNN-STREAMLIT",
     "demo": "https://cnn-fashion-classifier.durgeshdsinha.workers.dev/",
-    "summary": "Classifies clothing photos in your browser, with 89.3% test accuracy on Fashion-MNIST."
+    "summary": "Classifies Fashion-MNIST clothing images in your browser, with 89.3% test accuracy."
   },
   {
     "name": "jugaadlang",

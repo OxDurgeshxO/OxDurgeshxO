@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { cardSvg } from './lib/cards.mjs';
 import { createIssue, fetchContributions, listOpenIssues, resolveIssue } from './lib/github.mjs';
 import { checkLinks, collectLinks, planIssues, updateHealth } from './lib/links.mjs';
-import { picture, renderArticles, renderFocus, renderProjects, replaceSlot, validateProjects } from './lib/render.mjs';
+import { picture, renderArticles, renderFocus, renderProjects, replaceSlot, SAFE_URL, validateProjects } from './lib/render.mjs';
 import { heroSvg, skylineLabel, skylineSvg, themeVariant } from './lib/svg.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -24,7 +24,7 @@ const P = {
 // README.md repeats this text in the banner's alt attribute.
 const HERO = {
   name: 'Durgesh Dutt Sinha',
-  lines: ['I build voice assistants, pose trackers', 'and a Redis from scratch.'],
+  lines: ['I build voice assistants, ML classifiers', 'and a Redis from scratch.'],
   role: 'AI/ML engineer, Pune',
   status: 'Open to AI/ML roles',
 };
@@ -56,7 +56,7 @@ function applyDispatchInputs() {
   const project = process.env.INPUT_FOCUS_PROJECT?.trim();
   if (!project) return;
   const url = process.env.INPUT_FOCUS_URL?.trim() || `https://github.com/${USERNAME}/${project}`;
-  if (!url.startsWith('https://')) throw new Error('focus_url must start with https://');
+  if (!SAFE_URL.test(url)) throw new Error('focus_url must be an https:// link without spaces, quotes or brackets');
   const status = { project, focus: process.env.INPUT_FOCUS_TEXT?.trim() || 'Active engineering milestone', url };
   writeIfChanged(P.status, `${JSON.stringify(status, null, 2)}\n`);
   console.log(`Updated data/status.json from dispatch inputs: ${project}`);

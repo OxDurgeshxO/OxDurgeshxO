@@ -1,5 +1,5 @@
 {
   "project": "antigravity-starforge-mcp",
-  "focus": "Shipping v0.4: an MCP server for GitHub Stars triage, with BM25 search, Release Radar, and a SEP-1865 `ui://` workbench",
+  "focus": "An MCP server for GitHub Stars triage, with BM25 search, Release Radar, and a SEP-1865 `ui://` workbench",
   "url": "https://github.com/OxDurgeshxO/antigravity-starforge-mcp"
 }
