@@ -39,5 +39,5 @@ Source for the demos above: [J.A.R.V.I.S.](https://github.com/OxDurgeshxO/jarvis
 <!-- ARTICLES:END -->
 
 <!-- SKYLINE:START -->
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/OxDurgeshxO/OxDurgeshxO/main/assets/skyline-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/OxDurgeshxO/OxDurgeshxO/main/assets/skyline-light.svg"><img src="https://raw.githubusercontent.com/OxDurgeshxO/OxDurgeshxO/main/assets/skyline-dark.svg" width="100%" alt="798 GitHub contributions in the past year, with the last 26 weeks drawn as a skyline"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/OxDurgeshxO/OxDurgeshxO/main/assets/skyline-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/OxDurgeshxO/OxDurgeshxO/main/assets/skyline-light.svg"><img src="https://raw.githubusercontent.com/OxDurgeshxO/OxDurgeshxO/main/assets/skyline-dark.svg" width="100%" alt="826 GitHub contributions in the past year, with the last 26 weeks drawn as a skyline"></picture></p>
 <!-- SKYLINE:END -->
