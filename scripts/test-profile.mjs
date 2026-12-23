@@ -4,7 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { CARD_KEYS } from './lib/cards.mjs';
-import { validateProjects } from './lib/render.mjs';
+import { SAFE_URL, validateProjects } from './lib/render.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = file => fs.readFileSync(path.join(ROOT, file), 'utf8');
@@ -43,13 +43,13 @@ section('articles.json', () => {
   const articles = JSON.parse(read('data/articles.json'));
   assert(articles.length > 0, `articles.json has ${articles.length} entries`);
   for (const a of articles) {
-    assert(!!a.title && a.url?.startsWith('https://github.com/OxDurgeshxO/'), `Article '${a.title}' has a title and links to one of my repos`);
+    assert(!!a.title && a.url?.startsWith('https://github.com/OxDurgeshxO/') && SAFE_URL.test(a.url), `Article '${a.title}' has a title and links to one of my repos`);
   }
 });
 
 section('status.json', () => {
   const status = JSON.parse(read('data/status.json'));
-  assert(!!status.project && !!status.focus && !!status.url, 'status.json has project, focus, url');
+  assert(!!status.project && !!status.focus && SAFE_URL.test(status.url), 'status.json has project, focus and a safe url');
 });
 
 section('link-health.json', () => {
